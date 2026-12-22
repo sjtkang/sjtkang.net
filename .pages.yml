@@ -1,0 +1,146 @@
+# Pages CMS settings: this file turns the repository into an admin panel at app.pagescms.org
+# Docs: https://pagescms.org/docs/
+
+media:
+  input: src/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, gif, webp, svg, pdf, zip, step, stl, csv, txt]
+
+content:
+  - name: writing
+    label: Writing
+    type: collection
+    path: src/content/writing
+    filename: "{year}-{month}-{day}-{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, kind, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: kind
+        label: Folder
+        type: select
+        default: essay
+        description: "essay = long and finished · note = shorter, still thinking · fragment = a paragraph or a question"
+        options:
+          values: [essay, note, fragment]
+      - { name: date, label: Date, type: date, required: true }
+      - { name: topic, label: Topic, type: string, description: "One or two words, e.g. ethics, mind, language" }
+      - { name: subtitle, label: Subtitle, type: string, description: "One sentence that states the claim or the question" }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - name: revisions
+        label: Revision history
+        type: object
+        list: true
+        description: Oldest first. Leave empty to hide the revisions box.
+        fields:
+          - { name: date, label: Date, type: date }
+          - { name: note, label: What changed, type: string }
+      - name: body
+        label: Text
+        type: rich-text
+        description: "Use Heading 2 for sections (they get I. II. III.). A quote block becomes the big pink pull quote. Footnotes: switch to Source mode and write [^1] in the text and [^1]: the note at the bottom."
+
+  - name: builds
+    label: Builds
+    type: collection
+    path: src/content/builds
+    filename: "{year}-{month}-{day}-{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, status, category, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - { name: date, label: Started, type: date, required: true }
+      - name: status
+        label: Status
+        type: select
+        default: in progress
+        description: The newest "in progress" build is shown as on_the_bench.exe and in the ticker.
+        options:
+          values: [in progress, done, shelved]
+      - name: category
+        label: Folder
+        type: select
+        default: robotics
+        options:
+          values: [robotics, electronics, embedded, misc]
+      - name: phase
+        label: Phase (for builds in progress)
+        type: select
+        default: design
+        options:
+          values: [design, prototype, test, write-up]
+      - { name: summary, label: One-line summary, type: string, description: Shown on the project card and at the top of the log }
+      - { name: chips, label: Tags (key parts, MCU…), type: string, list: true }
+      - { name: cover, label: Cover photo, type: image }
+      - { name: cover_caption, label: Cover caption, type: string }
+      - { name: tldr, label: TL;DR (Tip of the Day box), type: text }
+      - { name: repo, label: Source code link, type: string }
+      - { name: time_sunk, label: Time sunk, type: string, description: "e.g. 12 hrs" }
+      - { name: budget, label: Budget, type: string, description: "e.g. $40" }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - name: log
+        label: Build log entries
+        type: object
+        list: true
+        description: Oldest first. Each entry becomes a day on the timeline.
+        fields:
+          - { name: date, label: Date, type: date }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Notes, type: rich-text }
+          - { name: image, label: Photo, type: image }
+          - { name: broke, label: Something broke (pink marker), type: boolean, default: false }
+      - name: files
+        label: Files (schematics, firmware, CAD…)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name shown, type: string }
+          - { name: file, label: File, type: file }
+      - name: body
+        label: Write-up
+        type: rich-text
+        description: "Use Heading 2 for sections (the problem, design, what broke, parts, lessons & next). They are numbered 01 / 02 / … and listed in contents.hlp. Tables work too."
+
+  - name: now
+    label: About me & now
+    type: file
+    path: src/_data/now.json
+    format: json
+    fields:
+      - { name: greeting, label: Greeting, type: string, default: "Hi, I'm Tommy." }
+      - { name: about, label: About me, type: text, description: Two or three sentences for about_me.txt }
+      - { name: based_in, label: Based in, type: string }
+      - { name: building, label: Building, type: string, description: Only used when no build is marked "in progress" }
+      - { name: reading, label: Currently reading, type: string }
+      - { name: thinking, label: Currently thinking about, type: string }
+      - { name: toolbox, label: Toolbox, type: string, list: true }
+      - name: quote
+        label: commonplace.exe quote (writing page)
+        type: object
+        fields:
+          - { name: text, label: Quote, type: text }
+          - { name: author, label: Author, type: string }
+          - { name: source, label: Source, type: string }
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: Your name, type: string }
+      - { name: domain, label: Domain, type: string }
+      - { name: email, label: Contact email, type: string }
+      - { name: description, label: Search-engine description, type: text }

@@ -1,0 +1,14 @@
+{
+  "greeting": "Hi, I'm Tommy.",
+  "about": "[Two or three sentences about you: what you study or work on, what you're building lately, and what you think about when you're away from the bench.]",
+  "based_in": "[City]",
+  "building": "[Current project]",
+  "reading": "[Book or author]",
+  "thinking": "[A question you keep turning over]",
+  "toolbox": ["[Board / MCU]", "[CAD tool]", "[Language]", "[Bench instrument]"],
+  "quote": {
+    "text": "[A line you keep coming back to.]",
+    "author": "[Author]",
+    "source": "[Source]"
+  }
+}

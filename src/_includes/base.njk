@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.domain }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+<link rel="icon" href="/assets/img/tiger.png">
+<link rel="preload" href="/assets/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="desk">
+{% block readbar %}{% endblock %}
+<div class="sysbar">
+<div class="left">
+<a class="box" href="/">{{ site.domain | upper }}</a>
+<nav aria-label="Site">
+<a href="/"{% if section == "home" %} aria-current="page"{% endif %}><u>H</u>ome</a>
+<a href="/projects/"{% if section == "projects" %} aria-current="page"{% endif %}><u>P</u>rojects</a>
+<a href="/writing/"{% if section == "writing" %} aria-current="page"{% endif %}><u>W</u>riting</a>
+<a href="mailto:{{ site.email }}"><u>C</u>ontact</a>
+</nav>
+</div>
+<span class="box">SEOUL&nbsp;<span data-clock="seoul">--:--</span></span>
+</div>
+
+<main>
+{% block main %}{% endblock %}
+</main>
+
+{% block afterMain %}{% endblock %}
+
+<footer class="win taskbar">
+<div class="tasks">
+<a class="btn" href="/">
+<svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="8" fill="#D4007A"/><rect x="0" y="3" width="8" height="2" fill="#000080"/></svg>Start</a>
+<span class="sep" aria-hidden="true"></span>
+{% block tasks %}{% endblock %}
+</div>
+<div class="sunk tray">
+<svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="2" height="2" fill="#111111"/><rect x="2" y="2" width="1" height="4" fill="#111111"/><rect x="3" y="1" width="1" height="6" fill="#111111"/><rect x="5" y="2" width="1" height="1" fill="#D4007A"/><rect x="5" y="5" width="1" height="1" fill="#D4007A"/><rect x="6" y="3" width="1" height="2" fill="#D4007A"/></svg>
+<span data-clock="local">--:--</span>
+</div>
+</footer>
+{% block overlay %}{% endblock %}
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

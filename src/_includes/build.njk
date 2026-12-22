@@ -1,0 +1,124 @@
+{% extends "base.njk" %}
+{% set body = content | numberSections("num") %}
+{% set toc = content | sections %}
+{% set n = toc | length %}
+{% set pn = collections.builds | prevNext(page.url) %}
+{% set lastLog = log | last if log else none %}
+{% block title %}{{ title }} · build log · {{ site.domain }}{% endblock %}
+{% block description %}{{ summary }}{% endblock %}
+{% block readbar %}<div class="readbar" aria-hidden="true"></div>{% endblock %}
+{% block main %}
+<div class="logwrap">
+
+<aside class="win float pop" aria-label="Contents" style="flex: 1 1 220px; max-width: 250px; padding: 3px">
+<div class="tbar off"><span>contents.hlp</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">×</span></span></div>
+<nav class="toc sunk" style="background: #FFFFFF; margin-top: 3px; padding: 8px 4px; display: flex; flex-direction: column">
+{% for s in toc %}<a href="#{{ s.id }}"><span>{{ s.n | pad2 }}</span>{{ s.title | safe }}</a>{% endfor %}
+{% if log and log.length %}<a href="#build-log"><span>{{ (n + 1) | pad2 }}</span>build log</a>{% endif %}
+{% if files and files.length %}<a href="#files"><span>{{ (n + (2 if (log and log.length) else 1)) | pad2 }}</span>files</a>{% endif %}
+</nav>
+<div style="padding: 8px 4px 2px; display: flex; flex-direction: column; gap: 4px">
+<a class="btn thin" href="/projects/">← all projects</a>
+</div>
+</aside>
+
+<article class="win float pop2" style="flex: 999 1 620px; min-width: 0; padding: 3px">
+<div class="tbar"><span style="display: flex; align-items: center; gap: 6px; min-width: 0">
+<svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="1" y="0" width="6" height="8" fill="#FFFFFF"/><rect x="2" y="2" width="4" height="1" fill="#000080"/><rect x="2" y="4" width="3" height="1" fill="#000080"/></svg>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">log_{{ page.fileSlug }}.txt — WordPad</span></span><span aria-hidden="true" style="display: flex; gap: 2px; flex: none"><span class="win tbtn">_</span><span class="win tbtn">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
+<div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>I</u>nsert</span><span>F<u>o</u>rmat</span><span><u>H</u>elp</span></div>
+<div class="addr">
+<span class="lbl2" style="padding-left: 4px">Address</span>
+<span class="sunk field">C:\HOME\PROJECTS\{{ page.fileSlug | upper }}\log.txt</span>
+</div>
+
+<div class="sunk doc">
+
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 700px">
+<div class="chips" style="gap: 6px">
+{% if status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% elif status == "shelved" %}<span class="chip">✕ shelved</span>{% else %}<span class="chip">✓ done</span>{% endif %}
+<span class="chip">{{ category }}</span>
+{% for c in chips %}<span class="chip">{{ c }}</span>{% endfor %}
+</div>
+<h1 class="crt">{{ title }}</h1>
+{% if summary %}<p style="margin: 0; font-size: 17px">{{ summary }}</p>{% endif %}
+<dl class="facts">
+<div><dt class="dim">started</dt><dd>{{ page.date | ymd }}</dd></div>
+{% if lastLog %}<div><dt class="dim">last entry</dt><dd>{{ lastLog.date | ymd }}</dd></div>{% endif %}
+{% if time_sunk %}<div><dt class="dim">time sunk</dt><dd>{{ time_sunk }}</dd></div>{% endif %}
+{% if budget %}<div><dt class="dim">budget</dt><dd>{{ budget }}</dd></div>{% endif %}
+{% if repo %}<div><dt class="dim">source</dt><dd><a href="{{ repo }}">{{ repo | replace("https://", "") | replace("github.com/", "") }}</a></dd></div>{% endif %}
+</dl>
+</div>
+
+{% if cover %}
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="sunk" style="padding: 3px; background: #C0C0C0"><img class="photo" src="{{ cover }}" alt="{{ cover_caption or title }}"></div>
+{% if cover_caption %}<figcaption class="dim" style="font-size: 12px">fig. 1 — {{ cover_caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}
+
+{% if tldr %}
+<aside class="win" aria-label="Summary" style="padding: 3px; max-width: 700px">
+<div class="tbar"><span>Tip of the Day</span><span aria-hidden="true" class="win tbtn">×</span></div>
+<div style="display: flex; gap: 16px; padding: 16px; align-items: flex-start">
+<svg width="40" height="40" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="3" y="0" width="4" height="1" fill="#111111"/><rect x="2" y="1" width="6" height="5" fill="#F7D046"/><rect x="2" y="1" width="1" height="5" fill="#111111"/><rect x="7" y="1" width="1" height="5" fill="#111111"/><rect x="3" y="6" width="4" height="1" fill="#111111"/><rect x="4" y="7" width="2" height="2" fill="#808080"/><rect x="4" y="2" width="1" height="2" fill="#FFFFFF"/></svg>
+<div class="sunk" style="flex: 1 1 auto; background: #FFFFFF; padding: 12px 16px; font-size: 14px">
+<p style="margin: 0 0 6px; font-weight: 600">TL;DR — did you know…</p>
+<p style="margin: 0">{{ tldr }}</p>
+</div>
+</div>
+</aside>
+{% endif %}
+
+{% if content | trim %}<div class="logbody">{{ body | safe }}</div>{% endif %}
+
+{% if log and log.length %}
+<section id="build-log" class="sec">
+<h2><span>{{ (n + 1) | pad2 }} /</span>build log</h2>
+<ol class="timeline">
+{% for e in log %}
+<li class="reveal{% if e.broke %} broke{% endif %}">
+<span class="dot" aria-hidden="true"></span>
+<span class="when">DAY {{ loop.index | pad2 }} · {{ e.date | ymd }}</span>
+<h3>{% if e.broke %}✕ {% endif %}{{ e.title }}</h3>
+{% if e.text %}<div class="txt">{{ e.text | md | safe }}</div>{% endif %}
+{% if e.image %}<img src="{{ e.image }}" alt="{{ e.title }}" loading="lazy">{% endif %}
+</li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+
+{% if files and files.length %}
+<section id="files" class="sec">
+<h2><span>{{ (n + (2 if (log and log.length) else 1)) | pad2 }} /</span>files</h2>
+<div class="files">
+{% for f in files %}
+<a class="icon" href="{{ f.file or f.url }}">
+<svg width="40" height="40" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="8" height="10" fill="#111111"/><rect x="2" y="1" width="6" height="8" fill="#FFFFFF"/><rect x="2" y="6" width="6" height="2" fill="#D4007A"/></svg>
+<span class="lbl">{{ f.label or (f.file | fileName) }}</span></a>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+<nav class="pager" aria-label="More logs">
+{% if pn.prev %}<a class="btn thin" href="{{ pn.prev.url }}">← {{ pn.prev.data.title }}</a>{% else %}<span></span>{% endif %}
+<a href="mailto:{{ site.email }}?subject={{ title | urlencode }}" style="font-size: 13px; padding: 8px">questions? reply by email</a>
+{% if pn.next %}<a class="btn thin" href="{{ pn.next.url }}">{{ pn.next.data.title }} →</a>{% else %}<span></span>{% endif %}
+</nav>
+</div>
+<div class="status" aria-hidden="true">
+<span class="sunk">For Help, press F1</span>
+<span class="sunk">{{ content | wordCount }} words</span>
+<span class="sunk">NUM</span>
+</div>
+</article>
+</div>
+{% endblock %}
+
+{% block tasks %}
+<span class="btn task">contents.hlp</span>
+<span class="btn task on" style="min-width: 180px">log_{{ page.fileSlug }}.txt</span>
+{% endblock %}

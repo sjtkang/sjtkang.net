@@ -1,0 +1,110 @@
+---
+section: projects
+permalink: /projects/
+---
+{% extends "base.njk" %}
+{% set builds = collections.builds %}
+{% set bench = builds | where("status", "in progress") | first %}
+{% set counts = builds | countBy("category") %}
+{% set oldest = builds | last %}
+{% block title %}projects/ · {{ site.domain }}{% endblock %}
+{% block description %}A working journal of robotics and electronics builds by {{ site.name }}.{% endblock %}
+{% block main %}
+<div class="wrap">
+
+<div class="head">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<p class="prompt">C:\HOME\PROJECTS&gt; dir /o:d<span class="caret" aria-hidden="true">_</span></p>
+<h1 class="bigtitle crt">projects/</h1>
+<p style="margin: 6px 0 0">A working journal of robotics and electronics builds: what I set out to make, what broke along the way, and what I'd do differently next time.</p>
+</div>
+<dl class="stats">
+<dt class="dim">builds</dt><dt class="dim">on the bench</dt><dt class="dim">logging since</dt>
+<dd>{{ builds | length }}</dd>
+<dd style="color: #D4007A">{{ builds | where("status", "in progress") | length }}</dd>
+<dd>{% if oldest %}{{ oldest.date | year }}{% else %}{{ build.date | year }}{% endif %}</dd>
+</dl>
+</div>
+
+{% if bench %}
+{% set phases = ["design", "prototype", "test", "write-up"] %}
+{% set cur = phases.indexOf(bench.data.phase) if bench.data.phase else 0 %}
+<section class="win float pop" aria-label="Currently on the bench" style="padding: 3px">
+<div class="tbar"><span style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true" style="background: #FFFFFF"></span>on_the_bench.exe — running</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn" aria-disabled="true">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
+<div class="sunk bench">
+<div class="sunk" style="flex: 1 1 380px; align-self: flex-start; padding: 3px; background: #C0C0C0">
+{% if bench.data.cover %}<img class="photo" src="{{ bench.data.cover }}" alt="{{ bench.data.cover_caption or bench.data.title }}" style="aspect-ratio: 16 / 9">{% else %}<div class="slot" style="aspect-ratio: 16 / 9">no photo yet</div>{% endif %}
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="chips"><span class="chip">{{ bench.data.category }}</span>{% for c in bench.data.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+<h2>{{ bench.data.title }}</h2>
+<p style="margin: 0">{{ bench.data.summary }}</p>
+<ol class="phases" aria-label="Build phase">
+{% for p in phases %}
+{% if loop.index0 < cur %}
+<li><span class="prog"><span style="width: 100%"></span></span><span>✓ {{ p }}</span></li>
+{% elif loop.index0 == cur %}
+<li aria-current="step"><span class="prog live"><span style="width: 55%"></span></span><span style="font-weight: 600; color: #D4007A">● {{ p }}</span></li>
+{% else %}
+<li><span class="prog"><span style="width: 0%"></span></span><span class="dim">○ {{ p }}</span></li>
+{% endif %}
+{% endfor %}
+</ol>
+{% set lastLog = bench.data.log | last if bench.data.log else none %}
+{% if lastLog %}<p class="latest"><span class="dim">latest entry · {{ lastLog.date | ymd }}</span><br>{{ lastLog.title }}</p>{% endif %}
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="{{ bench.url }}">Open build log →</a>{% if bench.data.repo %}<a class="btn thin" href="{{ bench.data.repo }}">Source code</a>{% endif %}</div>
+</div>
+</div>
+</section>
+{% endif %}
+
+<section class="win float pop2" aria-label="Project folder" style="padding: 3px">
+<div class="tbar"><span>Exploring — C:\HOME\PROJECTS\<span data-path></span></span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
+<div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span>F<u>a</u>vorites</span><span><u>H</u>elp</span></div>
+<div class="addr">
+<a class="btn" href="/">← Home</a>
+<button class="btn thin" data-filter-reset>↑ Up</button>
+<span class="lbl2">Address</span>
+<span class="sunk field">C:\HOME\PROJECTS\<span data-path></span></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 3px">
+<nav aria-label="Filter by folder" class="sunk folders">
+<span class="dim cap" style="padding: 0 8px 6px">Folders</span>
+<button class="fold on" data-filter="all" aria-pressed="true"><span>▾ all projects</span><span style="font-size: 12px; opacity: .8">{{ builds | length }}</span></button>
+{% for cat in ["robotics", "electronics", "embedded", "misc"] %}
+<button class="fold" data-filter="{{ cat }}" aria-pressed="false"><span>▸ {{ cat }}</span><span style="font-size: 12px; opacity: .8">{{ counts[cat] or 0 }}</span></button>
+{% endfor %}
+<div class="key">
+<span class="dim cap">Status key</span>
+<span><span class="pulse" aria-hidden="true"></span> in progress</span><span>✓ done</span><span>✕ shelved</span>
+</div>
+</nav>
+
+<div class="sunk grid">
+{% for b in builds %}
+<a class="card" href="{{ b.url }}" data-cat="{{ b.data.category }}">
+<div class="frame sunk">{% if b.data.cover %}<img class="photo" src="{{ b.data.cover }}" alt="" style="aspect-ratio: 4 / 3" loading="lazy">{% else %}<div class="slot" style="aspect-ratio: 4 / 3">no photo yet</div>{% endif %}</div>
+<span class="ttl">{{ b.data.title }}</span>
+<span class="dim meta">{{ b.data.category }} · {{ b.date | ym }}{% if b.data.status == "in progress" %} → now{% endif %}</span>
+<span class="one">{{ b.data.summary }}</span>
+<span class="chips">{% if b.data.status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% elif b.data.status == "shelved" %}<span class="chip">✕ shelved</span>{% else %}<span class="chip">✓ done</span>{% endif %}{% for c in b.data.chips | take(2) %}<span class="chip">{{ c }}</span>{% endfor %}</span>
+</a>
+{% else %}
+<p class="empty">No builds logged yet. The first one is on its way.</p>
+{% endfor %}
+</div>
+</div>
+<div class="status" aria-hidden="true">
+<span class="sunk"><span id="count">{{ builds | length }}</span> object(s)</span>
+<span class="sunk">sorted by date ▾</span>
+<span class="sunk">free space: ∞</span>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block tasks %}
+{% if bench %}<a class="btn task" href="{{ bench.url }}">on_the_bench.exe</a>{% endif %}
+<span class="btn task on" style="min-width: 180px">C:\HOME\PROJECTS</span>
+{% endblock %}
