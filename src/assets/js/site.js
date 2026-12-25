@@ -33,7 +33,7 @@
     bar.title = bar.title || "Drag to move · double-click to snap back";
     bar.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (e.target.closest("button, a")) return;
+      if (e.target.closest("button, a, .tbtn")) return;
       var win = bar.closest(".win");
       if (!win) return;
       var p = pos.get(win) || { x: 0, y: 0 };
@@ -61,6 +61,15 @@
       pos.delete(win);
       win.style.translate = "";
     });
+  });
+
+  // Title-bar buttons press in like real ones (only README's × actually does something).
+  $$(".tbtn").forEach(function (b) {
+    var up = function () { b.classList.remove("pressed"); };
+    b.addEventListener("pointerdown", function () { b.classList.add("pressed"); });
+    b.addEventListener("pointerup", up);
+    b.addEventListener("pointerleave", up);
+    b.addEventListener("pointercancel", up);
   });
 
   // README.TXT dialog

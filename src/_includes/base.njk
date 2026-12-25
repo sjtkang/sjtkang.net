@@ -74,7 +74,7 @@
 <p style="margin: 0">The best way to reach me is email. Questions about a build, or disagreements with an essay, are both welcome.</p>
 <div class="sunk email"><span id="contact-email">{{ site.email }}</span></div>
 {% if site.links and site.links.length %}
-<ul class="links">{% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{% endfor %}</ul>
+<ul class="links">{% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{% if "linkedin" in (l.url | lower) or "linkedin" in (l.label | lower) %}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0A66C2"/><rect x="3" y="6" width="2" height="7" fill="#FFFFFF"/><rect x="3" y="3" width="2" height="2" fill="#FFFFFF"/><rect x="7" y="6" width="2" height="7" fill="#FFFFFF"/><rect x="9" y="6" width="3" height="2" fill="#FFFFFF"/><rect x="11" y="7" width="2" height="6" fill="#FFFFFF"/></svg>{% endif %}{{ l.label }}</a></li>{% endfor %}</ul>
 {% endif %}
 </div>
 </div>
