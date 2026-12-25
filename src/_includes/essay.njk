@@ -4,12 +4,12 @@
 {% block description %}{{ subtitle or title }}{% endblock %}
 {% block readbar %}<div class="readbar" aria-hidden="true"></div>{% endblock %}
 {% block main %}
-<div class="essay" id="top">
+<div class="essay">
 
 <div class="pop" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px">
 <a class="btn thin" href="/writing/">← writing/</a>
-<span class="dim path" style="overflow-wrap: anywhere"><a href="/">C:\HOME</a>\<a href="/writing/">WRITING</a>\<a href="/writing/#{{ kind }}s">{{ kind | upper }}S</a>\{{ page.fileSlug }}.txt</span>
+<span class="dim" style="overflow-wrap: anywhere">C:\HOME\WRITING\{{ kind | upper }}S\{{ page.fileSlug }}.txt</span>
 </div>
 <div class="chips" style="gap: 6px"><span class="chip">{{ kind }}</span>{% if topic %}<span class="chip">{{ topic }}</span>{% endif %}</div>
 <h1>{{ title }}</h1>
@@ -27,7 +27,7 @@
 
 {% if revisions and revisions.length %}
 <section class="win" aria-label="Revision history" style="padding: 3px">
-<div class="tbar off"><span>revisions.log</span><span class="win tbtn" aria-hidden="true">×</span></div>
+<div class="tbar off"><span>revisions.log</span><span aria-hidden="true" class="win tbtn">×</span></div>
 <div class="sunk tablewrap" style="margin-top: 3px">
 <table class="t" style="min-width: 480px">
 <thead><tr><th scope="col" style="width: 12%">Rev</th><th scope="col" style="width: 24%">Date</th><th scope="col" style="width: 64%">What changed</th></tr></thead>
@@ -50,5 +50,5 @@
 {% endblock %}
 
 {% block tasks %}
-<button class="btn task on" type="button" data-focus="#top" aria-pressed="true" style="min-width: 180px">{{ page.fileSlug }}.txt — Notepad</button>
+<span class="btn task on" style="min-width: 180px">{{ page.fileSlug }}.txt — Notepad</span>
 {% endblock %}

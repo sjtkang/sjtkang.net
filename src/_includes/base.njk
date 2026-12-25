@@ -12,12 +12,8 @@
 {% block head %}{% endblock %}
 </head>
 <body>
-{% set benchNow = collections.builds | where("status", "in progress") | first %}
-{% set newestPiece = collections.writing | first %}
-{% set shelvedCount = collections.builds | where("status", "shelved") | length %}
 <div class="desk">
 {% block readbar %}{% endblock %}
-<a class="skip" href="#main">Skip to content</a>
 <div class="sysbar">
 <div class="left">
 <a class="box" href="/">{{ site.domain | upper }}</a>
@@ -25,37 +21,22 @@
 <a href="/"{% if section == "home" %} aria-current="page"{% endif %}><u>H</u>ome</a>
 <a href="/projects/"{% if section == "projects" %} aria-current="page"{% endif %}><u>P</u>rojects</a>
 <a href="/writing/"{% if section == "writing" %} aria-current="page"{% endif %}><u>W</u>riting</a>
-<a href="mailto:{{ site.email }}" data-contact><u>C</u>ontact</a>
+<a href="mailto:{{ site.email }}"><u>C</u>ontact</a>
 </nav>
 </div>
 <span class="box">SEOUL&nbsp;<span data-clock="seoul">--:--</span></span>
 </div>
 
-<main id="main">
+<main>
 {% block main %}{% endblock %}
 </main>
 
 {% block afterMain %}{% endblock %}
 
 <footer class="win taskbar">
-<div class="startmenu win float" id="startmenu" hidden>
-<div class="banner" aria-hidden="true"><span>sjtkang<b>95</b></span></div>
-<nav class="items" aria-label="Start menu">
-<a href="/"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="8" height="5" fill="#C0C0C0"/><rect x="1" y="1" width="6" height="2" fill="#D4007A"/><rect x="3" y="5" width="2" height="3" fill="#000080"/><rect x="0" y="3" width="8" height="1" fill="#111111"/></svg><span><u>H</u>ome</span></a>
-<a href="/projects/"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="1" width="3" height="1" fill="#C9A227"/><rect x="0" y="2" width="8" height="5" fill="#F7D046"/><rect x="0" y="6" width="8" height="1" fill="#C9A227"/></svg><span><u>P</u>rojects</span></a>
-<a href="/writing/"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="8" fill="#FFFFFF"/><rect x="1" y="0" width="6" height="8" fill="none" stroke="#111111" stroke-width=".6"/><rect x="2" y="2" width="4" height="1" fill="#000080"/><rect x="2" y="4" width="4" height="1" fill="#000080"/><rect x="2" y="6" width="3" height="1" fill="#000080"/></svg><span><u>W</u>riting</span></a>
-<hr>
-{% if benchNow %}<a href="{{ benchNow.url }}"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="6" fill="#111111"/><rect x="2" y="2" width="4" height="4" fill="#D4007A"/><rect x="0" y="2" width="1" height="1" fill="#808080"/><rect x="0" y="5" width="1" height="1" fill="#808080"/><rect x="7" y="2" width="1" height="1" fill="#808080"/><rect x="7" y="5" width="1" height="1" fill="#808080"/></svg><span>On the bench<small>{{ benchNow.data.title }}</small></span></a>{% endif %}
-{% if newestPiece %}<a href="{{ newestPiece.url }}"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="8" fill="#FFFFFF"/><rect x="2" y="2" width="4" height="1" fill="#D4007A"/><rect x="2" y="4" width="4" height="1" fill="#111111"/><rect x="2" y="6" width="2" height="1" fill="#111111"/></svg><span>Latest writing<small>{{ newestPiece.data.title }}</small></span></a>{% endif %}
-{% if shelvedCount %}<a href="/projects/#shelved"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="1" fill="#111111"/><rect x="2" y="2" width="4" height="6" fill="#C0C0C0"/><rect x="3" y="3" width="1" height="4" fill="#808080"/><rect x="5" y="3" width="1" height="4" fill="#808080"/></svg><span>Recycle Bin<small>{{ shelvedCount }} shelved build{{ "s" if shelvedCount != 1 }}</small></span></a>{% endif %}
-{% if benchNow or newestPiece or shelvedCount %}<hr>{% endif %}
-<a href="mailto:{{ site.email }}" data-contact><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="2" width="8" height="5" fill="#F7D046"/><rect x="1" y="3" width="1" height="1" fill="#111111"/><rect x="2" y="4" width="1" height="1" fill="#111111"/><rect x="3" y="5" width="2" height="1" fill="#111111"/><rect x="5" y="4" width="1" height="1" fill="#111111"/><rect x="6" y="3" width="1" height="1" fill="#111111"/></svg><span><u>C</u>ontact…</span></a>
-<button type="button" data-saver="start"><svg width="24" height="24" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="6" fill="#06072E"/><rect x="2" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="1" width="1" height="1" fill="#FFB8E3"/><rect x="3" y="6" width="2" height="2" fill="#808080"/></svg><span>Screensaver</span></button>
-</nav>
-</div>
 <div class="tasks">
-<button class="btn" id="start" type="button" aria-expanded="false" aria-controls="startmenu">
-<svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="8" fill="#D4007A"/><rect x="0" y="3" width="8" height="2" fill="#000080"/></svg>Start</button>
+<a class="btn" href="/">
+<svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="8" fill="#D4007A"/><rect x="0" y="3" width="8" height="2" fill="#000080"/></svg>Start</a>
 <span class="sep" aria-hidden="true"></span>
 {% block tasks %}{% endblock %}
 </div>
@@ -64,34 +45,7 @@
 <span data-clock="local">--:--</span>
 </div>
 </footer>
-
-<dialog class="win float contact" id="contact" aria-labelledby="contact-title">
-<div class="tbar"><span id="contact-title">contact.exe</span><button class="win tbtn" type="button" aria-label="Close" data-contact-close>×</button></div>
-<div class="contact-body">
-<svg width="40" height="40" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="0" y="2" width="8" height="5" fill="#F7D046"/><rect x="0" y="2" width="8" height="5" fill="none" stroke="#111111" stroke-width=".5"/><rect x="1" y="3" width="1" height="1" fill="#111111"/><rect x="2" y="4" width="1" height="1" fill="#111111"/><rect x="3" y="5" width="2" height="1" fill="#111111"/><rect x="5" y="4" width="1" height="1" fill="#111111"/><rect x="6" y="3" width="1" height="1" fill="#111111"/></svg>
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<p style="margin: 0">The best way to reach me is email. Questions about a build, or disagreements with an essay, are both welcome.</p>
-<div class="sunk email"><span id="contact-email">{{ site.email }}</span></div>
-{% if site.links and site.links.length %}
-<ul class="links">{% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{% endfor %}</ul>
-{% endif %}
-</div>
-</div>
-<div class="contact-actions">
-<button class="btn" type="button" data-copy="{{ site.email }}">Copy address</button>
-<a class="btn" href="mailto:{{ site.email }}">Open in mail app</a>
-<button class="btn thin" type="button" data-contact-close>Cancel</button>
-</div>
-</dialog>
-
-<button class="saver" id="saver" type="button" aria-label="Exit screensaver" hidden>
-<span class="stars" aria-hidden="true"></span>
-<span class="stars2" aria-hidden="true"></span>
-<span class="bx" aria-hidden="true"><img class="by" src="/assets/img/tiger.png" alt="" width="180" height="180"></span>
-{% block saverExtras %}{% endblock %}
-<span style="position: absolute; left: 0; right: 0; top: 220px; font-size: 88px; line-height: 1; letter-spacing: 2px">{{ site.domain | upper }}</span>
-<span class="wake">click anywhere to wake</span>
-</button>
+{% block overlay %}{% endblock %}
 </div>
 <script src="/assets/js/site.js?v={{ build.date.getTime() }}" defer></script>
 </body>

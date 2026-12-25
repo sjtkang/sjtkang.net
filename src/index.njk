@@ -6,7 +6,6 @@ permalink: /
 {% set latestBuilds = collections.builds | take(3) %}
 {% set latestWriting = collections.writing | take(3) %}
 {% set bench = collections.builds | where("status", "in progress") | first %}
-{% set shelvedCount = collections.builds | where("status", "shelved") | length %}
 {% block title %}{{ site.name }} · {{ site.domain }}{% endblock %}
 {% block main %}
 <section class="hero">
@@ -32,15 +31,15 @@ permalink: /
 </div>
 
 <div class="holder">
-<section class="win float pop" id="about-win" data-name="about_me.txt" aria-label="About me" style="padding: 3px">
+<section class="win float pop" id="about-win" aria-label="About me" style="padding: 3px">
 <div class="tbar">
 <span style="display: flex; align-items: center; gap: 6px">
 <svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="8" fill="#FFFFFF"/><rect x="2" y="2" width="4" height="1" fill="#000080"/><rect x="2" y="4" width="3" height="1" fill="#000080"/></svg>
 about_me.txt — Notepad</span>
 <span style="display: flex; gap: 2px">
-<button class="win tbtn" type="button" aria-label="Minimise about_me.txt" data-win="min">_</button>
+<button class="win tbtn" aria-label="Minimize about_me.txt" data-about="hide">_</button>
 <span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span>
-<button class="win tbtn" type="button" aria-label="Close about_me.txt" data-win="close" style="margin-left: 2px">×</button>
+<button class="win tbtn" aria-label="Close about_me.txt" data-about="hide" style="margin-left: 2px">×</button>
 </span>
 </div>
 <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span>F<u>o</u>rmat</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
@@ -72,11 +71,15 @@ about_me.txt — Notepad</span>
 <span class="sunk">UTF-8</span>
 </div>
 </section>
+<div class="minimized" id="about-min" hidden>
+<span>about_me.txt is minimized to the taskbar.</span>
+<button class="btn" data-about="show">Restore about_me.txt</button>
+</div>
 </div>
 </section>
 
 <div class="recent">
-<section class="win float pop2" id="recent-builds" data-name="recent_builds.log" aria-label="Recent builds" style="padding: 3px">
+<section class="win float pop2" aria-label="Recent builds" style="padding: 3px">
 <div class="tbar off"><span>recent_builds.log</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">×</span></span></div>
 <div class="sunk list">
 {% for b in latestBuilds %}
@@ -87,7 +90,7 @@ about_me.txt — Notepad</span>
 </div>
 <div class="foot"><span class="dim">{{ latestBuilds | length }} of {{ collections.builds | length }} entries</span><a href="/projects/" style="padding: 4px">all projects →</a></div>
 </section>
-<section class="win float pop3" id="recent-writing" data-name="recent_writing.txt" aria-label="Recent writing" style="padding: 3px">
+<section class="win float pop3" aria-label="Recent writing" style="padding: 3px">
 <div class="tbar off"><span>recent_writing.txt</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">×</span></span></div>
 <div class="sunk list">
 {% for w in latestWriting %}
@@ -102,39 +105,37 @@ about_me.txt — Notepad</span>
 
 <div class="desktop">
 <nav aria-label="Desktop">
-<button class="icon" type="button" data-focus="#about-win">
+<button class="icon" data-about="show">
 <svg width="48" height="48" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="0" width="8" height="12" fill="#1E1E1E"/><rect x="3" y="1" width="6" height="10" fill="#FFFFFF"/><rect x="4" y="2" width="4" height="4" fill="#D9D6CC"/><rect x="5" y="3" width="2" height="2" fill="#000080"/><g fill="#000080"><rect x="4" y="7" width="4" height="1"/><rect x="4" y="9" width="3" height="1"/></g></svg>
 <span class="lbl">about_me.txt</span>
 </button>
-{% if bench %}
-<a class="icon" href="{{ bench.url }}" title="Open the build log for {{ bench.data.title }}">
-<svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="2" height="1" fill="#808080"/><rect x="1" y="6" width="2" height="1" fill="#808080"/><rect x="1" y="9" width="2" height="1" fill="#808080"/><rect x="13" y="3" width="2" height="1" fill="#808080"/><rect x="13" y="6" width="2" height="1" fill="#808080"/><rect x="13" y="9" width="2" height="1" fill="#808080"/><rect x="3" y="1" width="10" height="12" fill="#111111"/><rect x="5" y="3" width="6" height="8" fill="#2A2A33"/><rect x="6" y="5" width="4" height="4" fill="#D4007A"/><rect x="6" y="5" width="1" height="1" fill="#FFB8E3"/></svg>
-<span class="lbl">on_the_bench.exe</span>
+<a class="icon" href="/projects/">
+<svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="10" fill="#1E1E1E"/><rect x="4" y="3" width="8" height="8" fill="#3A3A3A"/><rect x="5" y="4" width="2" height="2" fill="#D4007A"/><g fill="#9A9A9A"><rect x="1" y="3" width="2" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="1" y="9" width="2" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="13" y="9" width="2" height="1"/></g></svg>
+<span class="lbl">projects/</span>
 </a>
-{% endif %}
-<a class="icon" href="/projects/#shelved" title="Shelved builds">
-<svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="1" fill="#111111"/><rect x="6" y="0" width="4" height="1" fill="#111111"/><rect x="4" y="2" width="8" height="12" fill="#111111"/><rect x="5" y="3" width="6" height="10" fill="#C0C0C0"/><rect x="6" y="4" width="1" height="8" fill="#808080"/><rect x="9" y="4" width="1" height="8" fill="#808080"/>{% if shelvedCount %}<rect x="5" y="0" width="3" height="2" fill="#FFFFFF"/><rect x="9" y="-1" width="2" height="2" fill="#F7D046"/>{% endif %}</svg>
-<span class="lbl">Recycle Bin</span>
+<a class="icon" href="/writing/">
+<svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="10" height="14" fill="#1E1E1E"/><rect x="4" y="1" width="8" height="12" fill="#FFFFFF"/><g fill="#000080"><rect x="5" y="3" width="6" height="1"/><rect x="5" y="5" width="5" height="1"/><rect x="5" y="7" width="6" height="1"/><rect x="5" y="9" width="4" height="1"/></g></svg>
+<span class="lbl">writing/</span>
 </a>
-<a class="icon" href="mailto:{{ site.email }}" data-contact>
+<a class="icon" href="mailto:{{ site.email }}">
 <svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="9" fill="#1E1E1E"/><rect x="2" y="4" width="12" height="7" fill="#F7D046"/><g fill="#1E1E1E"><rect x="3" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="8" width="4" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/></g></svg>
 <span class="lbl">contact.exe</span>
 </a>
-<button class="icon" type="button" data-saver="start">
+<button class="icon" data-saver="start">
 <svg width="48" height="42" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="14" height="11" fill="#1E1E1E"/><rect x="2" y="1" width="12" height="9" fill="#06072E"/><rect x="4" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="10" y="2" width="1" height="1" fill="#FFB8E3"/><rect x="7" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="12" y="7" width="1" height="1" fill="#B8D4FF"/><rect x="5" y="11" width="6" height="2" fill="#808080"/><rect x="3" y="13" width="10" height="1" fill="#1E1E1E"/></svg>
 <span class="lbl">screensaver.scr</span>
 </button>
 </nav>
 <div style="position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
 <section class="win float pop readme" id="readme" role="dialog" aria-label="README" hidden>
-<div class="tbar"><span>README.TXT — Notepad</span><button class="win tbtn" type="button" aria-label="Close README" data-win="close">×</button></div>
+<div class="tbar"><span>README.TXT — Notepad</span><button class="win tbtn" aria-label="Close README" data-readme="close">×</button></div>
 <div class="sunk" style="background: #FFFFFF; margin-top: 3px; padding: 14px 16px; font-size: 13px; line-height: 1.6">
 <p style="margin: 0 0 8px">Welcome to {{ site.domain }}.</p>
-<p style="margin: 0 0 8px">Projects live in <a href="/projects/">projects/</a>, thoughts live in <a href="/writing/">writing/</a>. Drag windows around by their title bars, and press <b>Start</b> for everything else.</p>
+<p style="margin: 0 0 8px">Click the icons to open things, and drag the windows around by their title bars. Projects live in <a href="/projects/">projects/</a>, thoughts live in <a href="/writing/">writing/</a>.</p>
 <p class="dim" style="margin: 0">Best viewed at 800×600, or honestly any size.</p>
 </div>
 </section>
-<button class="icon" type="button" data-readme="toggle" aria-expanded="false">
+<button class="icon" data-readme="toggle" aria-expanded="false">
 <svg width="40" height="44" viewBox="0 0 10 11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h7l3 3v8h-10z" fill="#1E1E1E"/><path d="M1 1h5v3h3v6h-8z" fill="#FFFFFF"/><g fill="#1E1E1E"><rect x="2" y="5" width="6" height="1"/><rect x="2" y="7" width="5" height="1"/></g><rect x="6" y="7" width="4" height="4" fill="#F7D046"/><rect x="7" y="8" width="2" height="1" fill="#1E1E1E"/><rect x="7" y="9" width="1" height="1" fill="#1E1E1E"/></svg>
 <span class="lbl">README.TXT</span>
 </button>
@@ -151,13 +152,20 @@ about_me.txt — Notepad</span>
 {% endblock %}
 
 {% block tasks %}
-<button class="btn task on" type="button" data-focus="#about-win" aria-pressed="true">about_me.txt</button>
-<button class="btn task" type="button" data-focus="#recent-builds" aria-pressed="false">recent_builds.log</button>
-<button class="btn task" type="button" data-focus="#recent-writing" aria-pressed="false">recent_writing.txt</button>
+<button class="btn task on" id="about-task" aria-pressed="true">about_me.txt</button>
+<a class="btn task" href="/projects/" title="Open projects/">recent_builds.log</a>
+<a class="btn task" href="/writing/" title="Open writing/">recent_writing.txt</a>
 {% endblock %}
 
-{% block saverExtras %}
+{% block overlay %}
+<button class="saver" id="saver" aria-label="Exit screensaver" hidden>
+<span class="stars" aria-hidden="true"></span>
+<span class="stars2" aria-hidden="true"></span>
+<span class="bx" aria-hidden="true"><img class="by" src="/assets/img/tiger.png" alt="" width="180" height="180"></span>
 <svg class="flyer" width="56" height="56" viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges" style="top: 18%; left: 20%"><rect x="5" y="0" width="1" height="2" fill="#FFFFFF"/><rect x="2" y="2" width="7" height="6" fill="#FFFFFF"/><rect x="3" y="3" width="2" height="2" fill="#D4007A"/><rect x="6" y="3" width="2" height="2" fill="#D4007A"/><rect x="0" y="4" width="2" height="2" fill="#FFFFFF"/><rect x="9" y="4" width="2" height="2" fill="#FFFFFF"/><rect x="3" y="8" width="1" height="3" fill="#FFFFFF"/><rect x="7" y="8" width="1" height="3" fill="#FFFFFF"/></svg>
 <svg class="flyer" width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges" style="top: 46%; left: 64%; animation-duration: 15s; animation-delay: -6s"><path d="M0 0h11l1 1v11h-12z" fill="#1084D0"/><rect x="3" y="0" width="6" height="4" fill="#C0C0C0"/><rect x="2" y="6" width="8" height="6" fill="#FFFFFF"/><rect x="3" y="7" width="6" height="1" fill="#D4007A"/></svg>
 <svg class="flyer" width="36" height="36" viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges" style="top: 70%; left: 40%; animation-duration: 9s; animation-delay: -3s"><rect x="5" y="0" width="1" height="2" fill="#FFB8E3"/><rect x="2" y="2" width="7" height="6" fill="#FFB8E3"/><rect x="3" y="3" width="2" height="2" fill="#06072E"/><rect x="6" y="3" width="2" height="2" fill="#06072E"/><rect x="3" y="8" width="1" height="3" fill="#FFB8E3"/><rect x="7" y="8" width="1" height="3" fill="#FFB8E3"/></svg>
+<span style="position: absolute; left: 0; right: 0; top: 220px; font-size: 88px; line-height: 1; letter-spacing: 2px">{{ site.domain | upper }}</span>
+<span class="wake">click anywhere to wake</span>
+</button>
 {% endblock %}

@@ -34,7 +34,7 @@ a:hover{color:#D4007A}
 .tbar.off{background:linear-gradient(90deg,#6B6B6B,#A8A8A8)}
 .tbar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-100%);animation:sheen 7s ease-in-out infinite}
 .tbtn{width:20px;height:18px;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#000000;font:700 12px/1 'IBM Plex Mono',monospace;cursor:pointer}
-button.tbtn:active{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A}
+.tbtn:active{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A}
 .tbtn[aria-disabled="true"]{color:#808080;text-shadow:1px 1px #FFFFFF;cursor:default}
 .menu{display:flex;gap:4px;padding:2px 4px;font-size:13px}
 .menu span{padding:0 6px}
@@ -317,39 +317,3 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 .taskbar .tray{white-space:nowrap}
 @media (max-width: 600px){.taskbar .task,.taskbar .sep{display:none}}
 .grid .empty{grid-column:1/-1;padding:0}
-#folder,#toc,#log,#top,#quote{scroll-margin-top:16px}
-
-/* ---- site-wide controls ---- */
-.skip{position:absolute;left:8px;top:8px;z-index:80;padding:8px 12px;background:#000080;color:#FFFFFF;font-size:13px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.skip:focus{clip-path:none;width:auto;height:auto;color:#FFFFFF}
-.field a,.path a{color:inherit;text-decoration:none}
-.field a:hover,.path a:hover{color:#D4007A;text-decoration:underline}
-button.tab{border:0;font:inherit;font-size:13px;cursor:pointer;font-family:'IBM Plex Mono',monospace}
-.fold.bin{margin-top:8px;border-top:1px dotted #C9C5BA;padding-top:4px;min-height:40px}
-.logwrap>.minimized{flex:1 1 220px}
-
-/* Start menu */
-.taskbar{position:relative}
-#start.on{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A;background:#D4D4D4}
-.startmenu{position:absolute;left:4px;bottom:calc(100% + 2px);z-index:70;display:flex;padding:3px;min-width:260px;max-width:calc(100vw - 8px)}
-.startmenu .banner{width:30px;flex:none;background:linear-gradient(0deg,#000080,#1084D0);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
-.startmenu .banner span{writing-mode:vertical-rl;transform:rotate(180deg);color:#C0C0C0;font:22px/1 VT323,monospace;letter-spacing:1px}
-.startmenu .banner b{color:#FFFFFF;font-weight:400}
-.startmenu .items{display:flex;flex-direction:column;flex:1;padding:2px 0}
-.startmenu .items a,.startmenu .items button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 18px 4px 10px;border:0;background:transparent;color:#111111;text-decoration:none;font:14px 'IBM Plex Mono',monospace;text-align:left;cursor:pointer;width:100%}
-.startmenu .items span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.startmenu .items small{font-size:11px;color:#5A564C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.startmenu .items a:hover,.startmenu .items a:focus-visible,.startmenu .items button:hover,.startmenu .items button:focus-visible{background:#000080;color:#FFFFFF;outline:0}
-.startmenu .items a:hover small,.startmenu .items a:focus-visible small{color:#C9D3FF}
-.startmenu hr{border:0;height:2px;margin:3px 4px;box-shadow:inset 0 1px #808080,inset 0 -1px #FFFFFF}
-
-/* contact.exe */
-dialog.contact{padding:3px;border:0;width:min(440px,calc(100vw - 24px));color:#111111;font:14px/1.6 'IBM Plex Mono',monospace}
-dialog.contact::backdrop{background:rgba(6,7,46,.35)}
-.contact-body{display:flex;gap:16px;align-items:flex-start;padding:18px 16px 8px}
-.contact .email{background:#FFFFFF;padding:8px 10px;font-weight:600;overflow-wrap:anywhere;user-select:all}
-.contact .links{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
-.contact-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:8px 12px 12px}
-.startmenu .items span,.startmenu .items small{display:block}
-dialog.contact{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 24px);overflow:auto}
-span.tbtn{cursor:default}
