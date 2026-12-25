@@ -30,7 +30,7 @@ permalink: /projects/
 {% set phases = ["design", "prototype", "test", "write-up"] %}
 {% set cur = phases.indexOf(bench.data.phase) if bench.data.phase else 0 %}
 <section class="win float pop" id="bench" data-name="on_the_bench.exe" aria-label="Currently on the bench" style="padding: 3px">
-<div class="tbar"><span style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true" style="background: #FFFFFF"></span>on_the_bench.exe — running</span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Minimise on_the_bench.exe" data-win="min">_</button><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><button class="win tbtn" type="button" aria-label="Close on_the_bench.exe" data-win="close" style="margin-left: 2px">×</button></span></div>
+<div class="tbar"><span style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true" style="background: #FFFFFF"></span>on_the_bench.exe — running</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
 <div class="sunk bench">
 <div class="sunk" style="flex: 1 1 380px; align-self: flex-start; padding: 3px; background: #C0C0C0">
 {% if bench.data.cover %}<img class="photo" src="{{ bench.data.cover }}" alt="{{ bench.data.cover_caption or bench.data.title }}" style="aspect-ratio: 16 / 9">{% else %}<div class="slot" style="aspect-ratio: 16 / 9">no photo yet</div>{% endif %}
@@ -59,7 +59,7 @@ permalink: /projects/
 {% endif %}
 
 <section class="win float pop2" id="folder" data-name="C:\HOME\PROJECTS" aria-label="Project folder" style="padding: 3px">
-<div class="tbar"><span>Exploring — C:\HOME\PROJECTS\<span data-path></span></span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Minimise the project folder" data-win="min">_</button><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><button class="win tbtn" type="button" aria-label="Close the project folder" data-win="close" style="margin-left: 2px">×</button></span></div>
+<div class="tbar"><span>Exploring — C:\HOME\PROJECTS\<span data-path></span></span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
 <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span>F<u>a</u>vorites</span><span><u>H</u>elp</span></div>
 <div class="addr">
 <a class="btn" href="/" data-up title="Up one level">↑ Up</a>

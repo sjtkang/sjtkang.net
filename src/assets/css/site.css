@@ -34,7 +34,7 @@ a:hover{color:#D4007A}
 .tbar.off{background:linear-gradient(90deg,#6B6B6B,#A8A8A8)}
 .tbar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-100%);animation:sheen 7s ease-in-out infinite}
 .tbtn{width:20px;height:18px;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#000000;font:700 12px/1 'IBM Plex Mono',monospace;cursor:pointer}
-.tbtn:active{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A}
+button.tbtn:active{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A}
 .tbtn[aria-disabled="true"]{color:#808080;text-shadow:1px 1px #FFFFFF;cursor:default}
 .menu{display:flex;gap:4px;padding:2px 4px;font-size:13px}
 .menu span{padding:0 6px}
@@ -352,3 +352,4 @@ dialog.contact::backdrop{background:rgba(6,7,46,.35)}
 .contact-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:8px 12px 12px}
 .startmenu .items span,.startmenu .items small{display:block}
 dialog.contact{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 24px);overflow:auto}
+span.tbtn{cursor:default}

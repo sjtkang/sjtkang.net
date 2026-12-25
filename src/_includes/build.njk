@@ -11,7 +11,7 @@
 <div class="logwrap">
 
 <aside class="win float pop" id="toc" data-name="contents.hlp" aria-label="Contents" style="flex: 1 1 220px; max-width: 250px; padding: 3px">
-<div class="tbar off"><span>contents.hlp</span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Close contents.hlp" data-win="close">×</button></span></div>
+<div class="tbar off"><span>contents.hlp</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">×</span></span></div>
 <nav class="toc sunk" style="background: #FFFFFF; margin-top: 3px; padding: 8px 4px; display: flex; flex-direction: column">
 {% for s in toc %}<a href="#{{ s.id }}"><span>{{ s.n | pad2 }}</span>{{ s.title | safe }}</a>{% endfor %}
 {% if log and log.length %}<a href="#build-log"><span>{{ (n + 1) | pad2 }}</span>build log</a>{% endif %}
@@ -25,7 +25,7 @@
 <article class="win float pop2" id="log" data-name="log_{{ page.fileSlug }}.txt" style="flex: 999 1 620px; min-width: 0; padding: 3px">
 <div class="tbar"><span style="display: flex; align-items: center; gap: 6px; min-width: 0">
 <svg width="16" height="16" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="1" y="0" width="6" height="8" fill="#FFFFFF"/><rect x="2" y="2" width="4" height="1" fill="#000080"/><rect x="2" y="4" width="3" height="1" fill="#000080"/></svg>
-<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">log_{{ page.fileSlug }}.txt — WordPad</span></span><span style="display: flex; gap: 2px; flex: none"><button class="win tbtn" type="button" aria-label="Minimise the build log" data-win="min">_</button><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><button class="win tbtn" type="button" aria-label="Close the build log" data-win="close" style="margin-left: 2px">×</button></span></div>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">log_{{ page.fileSlug }}.txt — WordPad</span></span><span aria-hidden="true" style="display: flex; gap: 2px; flex: none"><span class="win tbtn">_</span><span class="win tbtn" aria-disabled="true" aria-hidden="true">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
 <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>I</u>nsert</span><span>F<u>o</u>rmat</span><span><u>H</u>elp</span></div>
 <div class="addr">
 <span class="lbl2" style="padding-left: 4px">Address</span>
@@ -60,7 +60,7 @@
 
 {% if tldr %}
 <aside class="win" aria-label="Summary" style="padding: 3px; max-width: 700px">
-<div class="tbar"><span>Tip of the Day</span><button class="win tbtn" type="button" aria-label="Close Tip of the Day" data-win="close">×</button></div>
+<div class="tbar"><span>Tip of the Day</span><span class="win tbtn" aria-hidden="true">×</span></div>
 <div style="display: flex; gap: 16px; padding: 16px; align-items: flex-start">
 <svg width="40" height="40" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="3" y="0" width="4" height="1" fill="#111111"/><rect x="2" y="1" width="6" height="5" fill="#F7D046"/><rect x="2" y="1" width="1" height="5" fill="#111111"/><rect x="7" y="1" width="1" height="5" fill="#111111"/><rect x="3" y="6" width="4" height="1" fill="#111111"/><rect x="4" y="7" width="2" height="2" fill="#808080"/><rect x="4" y="2" width="1" height="2" fill="#FFFFFF"/></svg>
 <div class="sunk" style="flex: 1 1 auto; background: #FFFFFF; padding: 12px 16px; font-size: 14px">
