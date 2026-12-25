@@ -320,8 +320,8 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 #folder,#toc,#log,#top,#quote{scroll-margin-top:16px}
 
 /* ---- site-wide controls ---- */
-.skip{position:absolute;left:8px;top:-60px;z-index:80;padding:8px 12px;background:#000080;color:#FFFFFF;font-size:13px}
-.skip:focus{top:8px;color:#FFFFFF}
+.skip{position:absolute;left:8px;top:8px;z-index:80;padding:8px 12px;background:#000080;color:#FFFFFF;font-size:13px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;width:auto;height:auto;color:#FFFFFF}
 .field a,.path a{color:inherit;text-decoration:none}
 .field a:hover,.path a:hover{color:#D4007A;text-decoration:underline}
 button.tab{border:0;font:inherit;font-size:13px;cursor:pointer;font-family:'IBM Plex Mono',monospace}

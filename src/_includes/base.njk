@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/img/tiger.png">
 <link rel="preload" href="/assets/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ build.date.getTime() }}">
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -93,6 +93,6 @@
 <span class="wake">click anywhere to wake</span>
 </button>
 </div>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={{ build.date.getTime() }}" defer></script>
 </body>
 </html>
