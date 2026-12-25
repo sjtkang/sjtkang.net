@@ -67,20 +67,13 @@
 
 <dialog class="win float contact" id="contact" aria-labelledby="contact-title">
 <div class="tbar"><span id="contact-title">contact.exe</span><button class="win tbtn" type="button" aria-label="Close" data-contact-close>×</button></div>
-<div class="contact-body">
-<svg width="40" height="40" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="0" y="2" width="8" height="5" fill="#F7D046"/><rect x="0" y="2" width="8" height="5" fill="none" stroke="#111111" stroke-width=".5"/><rect x="1" y="3" width="1" height="1" fill="#111111"/><rect x="2" y="4" width="1" height="1" fill="#111111"/><rect x="3" y="5" width="2" height="1" fill="#111111"/><rect x="5" y="4" width="1" height="1" fill="#111111"/><rect x="6" y="3" width="1" height="1" fill="#111111"/></svg>
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<p style="margin: 0">The best way to reach me is email. Questions about a build, or disagreements with an essay, are both welcome.</p>
-<div class="sunk email"><span id="contact-email">{{ site.email }}</span></div>
-{% if site.links and site.links.length %}
-<ul class="links">{% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{% if "linkedin" in (l.url | lower) or "linkedin" in (l.label | lower) %}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0A66C2"/><rect x="3" y="6" width="2" height="7" fill="#FFFFFF"/><rect x="3" y="3" width="2" height="2" fill="#FFFFFF"/><rect x="7" y="6" width="2" height="7" fill="#FFFFFF"/><rect x="9" y="6" width="3" height="2" fill="#FFFFFF"/><rect x="11" y="7" width="2" height="6" fill="#FFFFFF"/></svg>{% endif %}{{ l.label }}</a></li>{% endfor %}</ul>
-{% endif %}
-</div>
-</div>
+<ul class="contact-list">
+<li><svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect y="2" width="12" height="8" fill="#111111"/><rect x="1" y="3" width="10" height="6" fill="#F7D046"/><path d="M1 3h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-1h-1z" fill="#111111"/></svg><span class="sunk field" id="contact-email">{{ site.email }}</span><button class="btn thin" type="button" data-copy="{{ site.email }}" aria-label="Copy email address">Copy</button></li>
+{% for l in site.links %}<li>{% if "linkedin" in (l.url | lower) %}<svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect width="12" height="12" fill="#0A66C2"/><path d="M2 2h2v2h-2zM2 5h2v5h-2zM5 5h4v1h1v4h-2v-3h-1v3h-2z" fill="#FFFFFF"/></svg>{% else %}<svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect width="12" height="12" fill="#111111"/><rect x="1" y="1" width="10" height="2" fill="#000080"/><rect x="1" y="4" width="10" height="7" fill="#FFFFFF"/></svg>{% endif %}<span class="sunk field">{{ l.label }}</span><a class="btn thin" href="{{ l.url }}" rel="me" aria-label="Open {{ l.label }}">Open</a></li>
+{% endfor %}</ul>
 <div class="contact-actions">
-<button class="btn" type="button" data-copy="{{ site.email }}">Copy address</button>
-<a class="btn" href="mailto:{{ site.email }}">Open in mail app</a>
-<button class="btn thin" type="button" data-contact-close>Cancel</button>
+<a class="btn main" href="mailto:{{ site.email }}">Write email</a>
+<button class="btn thin" type="button" data-contact-close>Close</button>
 </div>
 </dialog>
 
