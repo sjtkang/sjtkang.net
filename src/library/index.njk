@@ -33,17 +33,18 @@ permalink: /library/
 <div class="sunk" style="flex: none; padding: 3px; background: #C0C0C0">
 {% if reading.cover %}<img class="photo" src="{{ reading.cover }}" alt="Cover of {{ reading.title }}" style="width: 150px; aspect-ratio: 2 / 3">{% else %}<div class="fakecover" style="background: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ reading.title }}</span><small>{{ reading.author }}</small></div>{% endif %}
 </div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="nowtext">
+<div>
 <div class="chips"><span class="chip"><span class="pulse" aria-hidden="true"></span>reading</span></div>
 <h2 class="booktitle">{{ reading.title }}</h2>
-{% if reading.author %}<p style="margin: 0; font-size: 16px">{{ reading.author }}</p>{% endif %}
-{% if reading.progress %}
-<div style="display: flex; flex-direction: column; gap: 6px; max-width: 460px">
-<div class="prog live sunk"><span style="width: {{ reading.progress }}%"></span></div>
-<div style="display: flex; justify-content: flex-end; font-size: 12px"><span>{{ reading.progress }}% read</span></div>
+{% if reading.author %}<p class="by">{{ reading.author }}</p>{% endif %}
+</div>
+{% if reading.progress or reading.started %}
+<div>
+{% if reading.progress %}<div class="prog live sunk"><span style="width: {{ reading.progress }}%"></span></div>{% endif %}
+<div class="nowmeta"><span class="dim">{% if reading.started %}started {{ reading.started | ymd }}{% endif %}</span>{% if reading.progress %}<span>{{ reading.progress }}% read</span>{% endif %}</div>
 </div>
 {% endif %}
-{% if reading.started %}<p class="dim" style="margin: 0; font-size: 12px">started {{ reading.started | ymd }}</p>{% endif %}
 </div>
 </div>
 </section>

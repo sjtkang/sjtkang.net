@@ -347,8 +347,12 @@ dialog.contact{position:fixed;inset:0;margin:auto;height:fit-content;max-height:
 span.tbtn{cursor:pointer}
 
 /* ---- library ---- */
-.nowreading{background:#FFFFFF;margin-top:3px;padding:24px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
-.booktitle{margin:0;font-family:Tinos,'Times New Roman',serif;font-weight:400;font-size:44px;line-height:1.05}
+.nowreading{background:#FFFFFF;margin-top:3px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.nowreading>.sunk{align-self:flex-start}
+.nowtext{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.nowtext .by{margin:6px 0 0;font-size:16px}
+.nowmeta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px}
+.booktitle{margin:14px 0 0;font-family:Tinos,'Times New Roman',serif;font-weight:400;font-size:44px;line-height:1.05}
 .fakecover{width:150px;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px;box-shadow:inset -6px 0 rgba(0,0,0,.25);font-family:Tinos,'Times New Roman',serif;font-size:20px;line-height:1.15}
 .fakecover small{font:12px 'IBM Plex Mono',monospace;opacity:.85}
 .fakecover.small{width:96px;font-size:14px;padding:10px 8px}
