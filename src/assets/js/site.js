@@ -148,7 +148,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !saver.hidden) saver.hidden = true; });
   }
 
-  // projects/: folder filter (also reachable by address, e.g. /projects/#shelved)
+  // projects/: folder filter (also reachable by address, e.g. /projects/#robotics)
   var folderBtns = $$("[data-filter]");
   if (folderBtns.length) {
     var cards = $$("[data-cat]"), countEl = $("#count"), pathEls = $$("[data-path]"), emptyEl = $("#filter-empty");
@@ -167,7 +167,7 @@
         b.setAttribute("aria-pressed", String(on));
       });
       if (countEl) countEl.textContent = n;
-      pathEls.forEach(function (p) { p.textContent = f === "all" ? "" : f === "shelved" ? "RECYCLED" : f.toUpperCase(); });
+      pathEls.forEach(function (p) { p.textContent = f === "all" ? "" : f.toUpperCase(); });
       if (emptyEl) emptyEl.hidden = n !== 0 || !cards.length;
       if (!keepHash) history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f);
     }

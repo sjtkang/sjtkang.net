@@ -75,21 +75,20 @@ permalink: /projects/
 {% for cat in ["robotics", "electronics", "embedded", "misc"] %}
 <button class="fold" data-filter="{{ cat }}" aria-pressed="false"><span>▸ {{ cat }}</span><span style="font-size: 12px; opacity: .8">{{ counts[cat] or 0 }}</span></button>
 {% endfor %}
-<button class="fold bin" data-filter="shelved" aria-pressed="false"><span>♻ Recycle Bin</span><span style="font-size: 12px; opacity: .8">{{ builds | where("status", "shelved") | length }}</span></button>
 <div class="key">
 <span class="dim cap">Status key</span>
-<span><span class="pulse" aria-hidden="true"></span> in progress</span><span>✓ done</span><span>✕ shelved</span>
+<span><span class="pulse" aria-hidden="true"></span> in progress</span><span>✓ done</span>
 </div>
 </nav>
 
 <div class="sunk grid">
 {% for b in builds %}
-<a class="card" href="{{ b.url }}" data-cat="{{ b.data.category }}{% if b.data.status == "shelved" %} shelved{% endif %}">
+<a class="card" href="{{ b.url }}" data-cat="{{ b.data.category }}">
 <div class="frame sunk">{% if b.data.cover %}<img class="photo" src="{{ b.data.cover }}" alt="" style="aspect-ratio: 4 / 3" loading="lazy">{% else %}<div class="slot" style="aspect-ratio: 4 / 3">no photo yet</div>{% endif %}</div>
 <span class="ttl">{{ b.data.title }}</span>
 <span class="dim meta">{{ b.data.category }} · {{ b.date | ym }}{% if b.data.status == "in progress" %} → now{% endif %}</span>
 <span class="one">{{ b.data.summary }}</span>
-<span class="chips">{% if b.data.status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% elif b.data.status == "shelved" %}<span class="chip">✕ shelved</span>{% else %}<span class="chip">✓ done</span>{% endif %}{% for c in b.data.chips | take(2) %}<span class="chip">{{ c }}</span>{% endfor %}</span>
+<span class="chips">{% if b.data.status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% else %}<span class="chip">✓ done</span>{% endif %}{% for c in b.data.chips | take(2) %}<span class="chip">{{ c }}</span>{% endfor %}</span>
 </a>
 {% else %}
 <p class="empty">No builds logged yet. The first one is on its way.</p>

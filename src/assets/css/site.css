@@ -318,7 +318,7 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 @media (max-width: 600px){.taskbar .task,.taskbar .sep{display:none}}
 .grid .empty{grid-column:1/-1;padding:0}
 
-/* ---- Start menu, contact.exe, Recycle Bin ---- */
+/* ---- Start menu, contact.exe ---- */
 /* Start menu */
 .taskbar{position:relative}
 #start.on{box-shadow:inset -1px -1px #FFFFFF,inset 1px 1px #808080,inset -2px -2px #DFDFDF,inset 2px 2px #0A0A0A;background:#D4D4D4}
@@ -341,6 +341,5 @@ dialog.contact::backdrop{background:rgba(6,7,46,.35)}
 .contact .email{background:#FFFFFF;padding:8px 10px;font-weight:600;overflow-wrap:anywhere;user-select:all}
 .contact .links{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
 .contact-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:8px 12px 12px}
-.fold.bin{margin-top:8px;border-top:1px dotted #C9C5BA;padding-top:4px;min-height:40px}
 .startmenu .items span,.startmenu .items small{display:block}
 dialog.contact{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 24px);overflow:auto}

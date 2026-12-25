@@ -36,7 +36,7 @@
 
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 700px">
 <div class="chips" style="gap: 6px">
-{% if status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% elif status == "shelved" %}<span class="chip">✕ shelved</span>{% else %}<span class="chip">✓ done</span>{% endif %}
+{% if status == "in progress" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>in progress</span>{% else %}<span class="chip">✓ done</span>{% endif %}
 <span class="chip">{{ category }}</span>
 {% for c in chips %}<span class="chip">{{ c }}</span>{% endfor %}
 </div>

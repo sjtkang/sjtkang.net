@@ -68,7 +68,7 @@ content:
         default: in progress
         description: The newest "in progress" build is shown as on_the_bench.exe and in the ticker.
         options:
-          values: [in progress, done, shelved]
+          values: [in progress, done]
       - name: category
         label: Folder
         type: select
