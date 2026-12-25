@@ -59,6 +59,12 @@ export default function (eleventyConfig) {
   const pad = (n) => String(n).padStart(2, "0");
   eleventyConfig.addFilter("ymd", (v) => { if (!v) return ""; const x = d(v); return `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}-${pad(x.getUTCDate())}`; });
   eleventyConfig.addFilter("ym", (v) => { if (!v) return ""; const x = d(v); return `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}`; });
+  // A book's started/finished date; just the month when "month_only" says the day isn't known
+  eleventyConfig.addFilter("bookDate", (data, key) => {
+    const v = data[key]; if (!v) return "";
+    const x = d(v), ym = `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}`;
+    return [].concat(data.month_only || []).includes(key) ? ym : `${ym}-${pad(x.getUTCDate())}`;
+  });
   eleventyConfig.addFilter("year", (v) => (v ? d(v).getUTCFullYear() : ""));
   eleventyConfig.addFilter("monthYear", (v) => { if (!v) return ""; const x = d(v); return `${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`; });
 
