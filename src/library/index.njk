@@ -75,7 +75,7 @@ permalink: /library/
 <div class="shelf">
 {% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", cover: (b.data.cover | url) if b.data.cover else "", color: sp.bg } %}
 <button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ info | dump }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
@@ -91,7 +91,7 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", cover: (b.data.cover | url) if b.data.cover else "", color: sp.bg } %}
 <tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
@@ -109,6 +109,7 @@ permalink: /library/
 <div class="sunk ppanel">
 <div data-ppane="general" style="display: flex; gap: 18px; align-items: flex-start">
 <div aria-hidden="true" data-p-color style="flex: none; width: 46px; height: 66px; box-shadow: inset -4px 0 rgba(0,0,0,.25), 3px 3px 0 #808080"></div>
+<img data-p-cover alt="" hidden style="flex: none; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 3px 3px 0 #808080">
 <dl class="pfacts">
 <dt>Title:</dt><dd class="serif" style="font-size: 18px" data-p="title"></dd>
 <dt>Author:</dt><dd data-p="author"></dd>
