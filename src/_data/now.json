@@ -5,7 +5,9 @@
   "building": "[Current project]",
   "reading": "The Prince - Niccolò Machiavelli",
   "thinking": "[A question you keep turning over]",
-  "toolbox": [],
+  "toolbox": [
+    "Java"
+  ],
   "quote": {
     "text": "[A line you keep coming back to.]",
     "author": "[Author]",
