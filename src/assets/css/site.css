@@ -344,3 +344,31 @@ dialog.contact::backdrop{background:rgba(6,7,46,.35)}
 .startmenu .items span,.startmenu .items small{display:block}
 dialog.contact{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 24px);overflow:auto}
 span.tbtn{cursor:default}
+
+/* ---- library ---- */
+.nowreading{background:#FFFFFF;margin-top:3px;padding:24px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.booktitle{margin:0;font-family:Tinos,'Times New Roman',serif;font-weight:400;font-size:44px;line-height:1.05}
+.fakecover{width:150px;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px;box-shadow:inset -6px 0 rgba(0,0,0,.25);font-family:Tinos,'Times New Roman',serif;font-size:20px;line-height:1.15}
+.fakecover small{font:12px 'IBM Plex Mono',monospace;opacity:.85}
+.fakecover.small{width:96px;font-size:14px;padding:10px 8px}
+.shelfhost{position:relative;flex:999 1 560px;min-width:0;background:#FFFFFF;padding:22px 20px 26px;display:flex;flex-direction:column;gap:30px}
+.shelfrow{display:flex;flex-direction:column}
+.shelflbl{display:flex;justify-content:space-between;align-items:baseline;font:400 22px/1 VT323,monospace;padding:0 4px 6px}
+.shelflbl small{font:12px 'IBM Plex Mono',monospace;color:#5A564C}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 3px;padding:18px 14px 0;min-height:214px;background:linear-gradient(180deg,#F7F5EF,#ECE9E0);border-bottom:12px solid #000080;box-shadow:0 3px 0 #06072E}
+.spine{writing-mode:vertical-rl;border:0;padding:12px 0;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;font:20px/1 VT323,monospace;letter-spacing:.5px;cursor:pointer;overflow:hidden;white-space:nowrap;transition:transform .35s var(--spring);background-image:linear-gradient(180deg,transparent 14px,rgba(255,255,255,.35) 14px,rgba(255,255,255,.35) 16px,transparent 16px,transparent calc(100% - 16px),rgba(255,255,255,.35) calc(100% - 16px),rgba(255,255,255,.35) calc(100% - 14px),transparent calc(100% - 14px));box-shadow:inset -3px 0 rgba(0,0,0,.25),inset 2px 0 rgba(255,255,255,.18)}
+.spine span{overflow:hidden;text-overflow:ellipsis;max-height:calc(100% - 40px)}
+.spine small{font:11px 'IBM Plex Mono',monospace;opacity:.85}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px)}
+.spine.sel{transform:translateY(-12px);outline:2px dotted #111111;outline-offset:3px}
+.btn.view{min-height:32px;padding:4px 12px;font-weight:400}
+.props{position:absolute;z-index:10;width:420px;max-width:calc(100% - 16px);padding:3px}
+.ptab{padding:6px 14px 5px;border:0;background:#C0C0C0;font:13px 'IBM Plex Mono',monospace;color:#111111;cursor:pointer;box-shadow:inset 1px 1px #FFFFFF,inset -1px 0 #0A0A0A,inset -2px 0 #808080;margin-top:3px}
+.ptab.on{margin-top:0;padding-bottom:8px;font-weight:600;position:relative;top:2px;z-index:1}
+.ppanel{margin:0 6px;background:#C0C0C0;padding:16px;box-shadow:inset -1px -1px #0A0A0A,inset 1px 1px #FFFFFF,inset -2px -2px #808080}
+.pfacts{flex:1 1 240px;margin:0;display:grid;grid-template-columns:84px 1fr;row-gap:6px;font-size:14px}
+.pfacts dt{color:#5A564C}
+.pfacts dd{margin:0;overflow-wrap:anywhere}
+.pquote{margin:0;font-style:italic;font-size:16px;padding-left:12px;border-left:3px solid #D4007A}
+.bookquote{margin:0;padding:6px 0 6px 22px;border-left:4px solid #D4007A;font-style:italic;font-size:24px;line-height:1.4}
+@media (prefers-reduced-motion: reduce){.spine{transition:none}.spine:hover,.spine:focus-visible,.spine.sel{transform:none}}

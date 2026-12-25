@@ -43,6 +43,13 @@ export default function (eleventyConfig) {
   // Collections, newest first, drafts hidden unless SHOW_DRAFTS=1.
   eleventyConfig.addCollection("builds", (api) =>
     api.getFilteredByGlob("src/content/builds/*.md").filter(isLive).sort((a, b) => b.date - a.date));
+  // library/: newest first by date finished (or started, for books still in progress)
+  const bookTime = (b) => {
+    const v = b.data.finished || b.data.started;
+    return v ? new Date(v).getTime() : 0;
+  };
+  eleventyConfig.addCollection("books", (api) =>
+    api.getFilteredByGlob("src/content/library/*.md").filter(isLive).sort((a, b) => bookTime(b) - bookTime(a)));
   eleventyConfig.addCollection("writing", (api) =>
     api.getFilteredByGlob("src/content/writing/*.md").filter(isLive).sort((a, b) => b.date - a.date));
 
@@ -86,6 +93,40 @@ export default function (eleventyConfig) {
     return out;
   });
   eleventyConfig.addFilter("pad2", (n) => pad(n));
+
+  // library/ helpers
+  const SPINES = {
+    navy: ["#000080", "#FFFFFF"], magenta: ["#D4007A", "#FFFFFF"], teal: ["#008080", "#FFFFFF"],
+    mustard: ["#C9A227", "#111111"], black: ["#111111", "#FFFFFF"], cream: ["#EFEDE6", "#111111"], purple: ["#5A4A8A", "#FFFFFF"],
+  };
+  const SPINE_ORDER = ["navy", "magenta", "teal", "mustard", "black", "cream", "purple"];
+  const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  // Each book gets a steady colour, height and thickness from its title (or the colour picked in the admin).
+  eleventyConfig.addFilter("spine", (book) => {
+    const h = hash(book.data.title || book.url);
+    const name = SPINES[book.data.color] ? book.data.color : SPINE_ORDER[h % SPINE_ORDER.length];
+    const [bg, ink] = SPINES[name];
+    return { bg, ink, h: 150 + (h % 47), w: 32 + ((h >> 5) % 17) };
+  });
+  eleventyConfig.addFilter("initials", (a) => String(a || "").split(/\s+/).filter(Boolean).map((w) => w[0]).join(".") + (a ? "." : ""));
+  eleventyConfig.addFilter("excerpt", (html, n = 55) => {
+    const words = String(html || "").replace(/<sup[\s\S]*?<\/sup>/g, "").replace(/<section class="fn-block"[\s\S]*$/, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean);
+    return words.slice(0, n).join(" ") + (words.length > n ? "…" : "");
+  });
+  eleventyConfig.addFilter("readInYear", (books, year) =>
+    (books || []).filter((b) => b.data.status === "read" && b.data.finished && new Date(b.data.finished).getUTCFullYear() === year).length);
+  // Shelves: books read, grouped by the year finished (newest first), then the to-read pile.
+  eleventyConfig.addFilter("shelves", (books) => {
+    const groups = [];
+    const read = (books || []).filter((b) => b.data.status === "read");
+    const years = {};
+    read.forEach((b) => { const y = b.data.finished ? new Date(b.data.finished).getUTCFullYear() : "undated"; (years[y] = years[y] || []).push(b); });
+    Object.keys(years).sort((a, b) => (b === "undated") - (a === "undated") || b - a)
+      .forEach((y) => groups.push({ label: y === "undated" ? "read" : "read in " + y, key: "read", items: years[y] }));
+    const queue = (books || []).filter((b) => b.data.status === "to read");
+    if (queue.length) groups.push({ label: "up next", key: "to-read", items: queue });
+    return groups;
+  });
 
   // Small helpers for templates
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => (x.data ? x.data[key] : x[key]) === val));

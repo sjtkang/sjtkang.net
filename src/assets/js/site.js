@@ -165,6 +165,84 @@
     window.addEventListener("hashchange", function () { pick(location.hash.slice(1) || "all", true); });
   }
 
+  // library/: shelf / details views, folders (linkable as #read, #to-read), and Properties next to the book
+  var host = $(".shelfhost");
+  if (host) {
+    var props = $("#props"), libBtns = $$("[data-lib-filter]"), viewBtns = $$("[data-view]");
+    var current = "all", lastOpener = null;
+    function libPick(f, keepHash) {
+      if (["all", "read", "to-read"].indexOf(f) < 0) f = "all";
+      current = f;
+      var spines = $$(".spine[data-cat]"), rows = $$("tr[data-cat]"), n = 0;
+      spines.forEach(function (b) { var show = f === "all" || b.getAttribute("data-cat") === f; b.hidden = !show; if (show) n++; });
+      rows.forEach(function (r) { r.hidden = !(f === "all" || r.getAttribute("data-cat") === f); });
+      $$(".shelfrow[data-group]").forEach(function (g) { g.hidden = !(f === "all" || g.getAttribute("data-group") === f); });
+      libBtns.forEach(function (b) { var on = b.getAttribute("data-lib-filter") === f; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+      $$("[data-lib-path]").forEach(function (p) { p.textContent = f === "all" ? "" : f.toUpperCase() + "\\"; });
+      var countEl = $("#lib-count"); if (countEl) countEl.textContent = n;
+      var empty = $("#lib-empty"); if (empty) empty.hidden = n !== 0 || !spines.length;
+      if (!keepHash) history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f);
+      closeProps();
+    }
+    libBtns.forEach(function (b) { b.addEventListener("click", function () { libPick(b.getAttribute("data-lib-filter")); }); });
+    if (location.hash.length > 1) libPick(location.hash.slice(1), true);
+    window.addEventListener("hashchange", function () { libPick(location.hash.slice(1) || "all", true); });
+
+    viewBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-view");
+        $$("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== v; });
+        viewBtns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+        closeProps();
+      });
+    });
+
+    function propTab(name) {
+      $$("[data-ptab]", props).forEach(function (t) { var on = t.getAttribute("data-ptab") === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
+      $$("[data-ppane]", props).forEach(function (p) { p.hidden = p.getAttribute("data-ppane") !== name; });
+    }
+    function closeProps() {
+      if (!props || props.hidden) return;
+      props.hidden = true;
+      $$(".spine.sel").forEach(function (s) { s.classList.remove("sel"); });
+      if (lastOpener && document.contains(lastOpener) && !lastOpener.hidden) lastOpener.focus();
+    }
+    function openProps(el, tab) {
+      var info;
+      try { info = JSON.parse(el.getAttribute("data-book")); } catch (_) { return; }
+      $$("[data-p]", props).forEach(function (f) { f.textContent = info[f.getAttribute("data-p")] || ""; });
+      var status = $('[data-p="status"]', props); if (status) status.textContent = info.status === "to read" ? "to read" : info.status;
+      var review = $('[data-p="review"]', props); if (review && !info.review) review.textContent = info.status === "to read" ? "Not read yet." : "No review yet.";
+      var quote = $('[data-p="quote"]', props); if (quote) { quote.hidden = !info.quote; quote.textContent = info.quote ? "“" + info.quote + "”" : ""; }
+      var link = $("[data-p-link]", props); if (link) { link.hidden = !info.url; if (info.url) link.href = info.url; }
+      var sw = $("[data-p-color]", props); if (sw) sw.style.background = info.color;
+      $$(".spine.sel").forEach(function (s) { s.classList.remove("sel"); });
+      if (el.classList.contains("spine")) el.classList.add("sel");
+      propTab(tab || "general");
+      props.hidden = false;
+      // place it beside the book: to the right if it fits, otherwise to the left
+      var r = el.getBoundingClientRect(), h = host.getBoundingClientRect(), W = props.offsetWidth;
+      var x = r.right - h.left + 14;
+      if (x + W > host.clientWidth - 8) x = r.left - h.left - W - 14;
+      x = Math.max(8, Math.min(x, host.clientWidth - W - 8));
+      var y = Math.max(8, r.top - h.top - 12);
+      props.style.left = x + "px";
+      props.style.top = y + "px";
+      lastOpener = el;
+      var first = $("[data-ptab].on", props); if (first) first.focus({ preventScroll: true });
+    }
+    $$("[data-book]").forEach(function (el) {
+      el.addEventListener("click", function (e) { e.stopPropagation(); openProps(el, el.getAttribute("data-tab")); });
+    });
+    if (props) {
+      $$("[data-ptab]", props).forEach(function (t) { t.addEventListener("click", function () { propTab(t.getAttribute("data-ptab")); }); });
+      $$("[data-props-close]", props).forEach(function (b) { b.addEventListener("click", closeProps); });
+      props.addEventListener("click", function (e) { e.stopPropagation(); });
+      document.addEventListener("click", function () { closeProps(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProps(); });
+    }
+  }
+
   // writing/: the tab strip
   var tabs = $$(".tab");
   tabs.forEach(function (t) {

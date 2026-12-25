@@ -39,6 +39,7 @@ My corner of the internet: a robotics/ECE build journal and a philosophy writing
 3. Open the repository in Pages CMS. Your sidebar shows:
    - **Writing:** essays, notes and fragments
    - **Builds:** project logs
+   - **Library:** books you're reading, have read, or want to read, with optional reviews
    - **About me & now:** the about_me.txt text, what you're reading and thinking about, your toolbox, and the quote on the writing page
    - **Site settings:** name, email and domain
 
