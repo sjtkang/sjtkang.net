@@ -63,18 +63,6 @@
     });
   });
 
-  // about_me.txt: minimise to the taskbar and restore.
-  var about = $("#about-win"), aboutMin = $("#about-min"), aboutTask = $("#about-task");
-  function setAbout(open) {
-    if (!about) return;
-    about.hidden = !open;
-    if (aboutMin) aboutMin.hidden = open;
-    if (aboutTask) { aboutTask.classList.toggle("on", open); aboutTask.setAttribute("aria-pressed", String(open)); }
-  }
-  $$("[data-about=hide]").forEach(function (b) { b.addEventListener("click", function () { setAbout(false); }); });
-  $$("[data-about=show]").forEach(function (b) { b.addEventListener("click", function () { setAbout(true); }); });
-  if (aboutTask) aboutTask.addEventListener("click", function () { setAbout(about.hidden); });
-
   // README.TXT dialog
   var readme = $("#readme");
   $$("[data-readme]").forEach(function (b) {
@@ -177,13 +165,7 @@
     window.addEventListener("hashchange", function () { pick(location.hash.slice(1) || "all", true); });
   }
 
-  // writing/: commonplace.exe dialog and the tab strip
-  $$("[data-close]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var t = document.getElementById(b.getAttribute("data-close"));
-      if (t) t.hidden = true;
-    });
-  });
+  // writing/: the tab strip
   var tabs = $$(".tab");
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {

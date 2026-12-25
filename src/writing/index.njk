@@ -22,15 +22,14 @@ permalink: /writing/
 
 {% if now.quote and now.quote.text %}
 <section class="win float pop" id="quote" role="dialog" aria-label="A line I keep coming back to" style="padding: 3px; max-width: 560px">
-<div class="tbar"><span>commonplace.exe</span><button class="win tbtn" aria-label="Close" data-close="quote">×</button></div>
-<div style="display: flex; gap: 18px; padding: 20px 20px 8px; align-items: flex-start">
+<div class="tbar"><span>commonplace.exe</span><span class="win tbtn" aria-hidden="true">×</span></div>
+<div style="display: flex; gap: 18px; padding: 20px 20px 18px; align-items: flex-start">
 <svg width="36" height="36" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" style="flex: none"><rect x="2" y="0" width="5" height="1" fill="#000080"/><rect x="1" y="1" width="7" height="7" fill="#000080"/><rect x="2" y="8" width="5" height="1" fill="#000080"/><rect x="0" y="2" width="9" height="5" fill="#000080"/><rect x="4" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="4" width="1" height="3" fill="#FFFFFF"/></svg>
 <blockquote style="margin: 0; display: flex; flex-direction: column; gap: 8px">
 <p class="serif" style="margin: 0; font-size: 22px; line-height: 1.4; font-style: italic">“{{ now.quote.text }}”</p>
 <footer class="dim" style="font-size: 13px">— {{ now.quote.author }}{% if now.quote.source %}, <cite>{{ now.quote.source }}</cite>{% endif %}</footer>
 </blockquote>
 </div>
-<div style="display: flex; justify-content: center; padding: 8px 0 14px"><button class="btn" data-close="quote" style="min-width: 96px; justify-content: center; outline: 1px solid #000000; outline-offset: -5px">OK</button></div>
 </section>
 {% endif %}
 
