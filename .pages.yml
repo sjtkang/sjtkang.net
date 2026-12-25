@@ -136,8 +136,6 @@ content:
       - { name: finished, label: Finished, type: date }
       - { name: progress, label: Progress (% read, for books you're reading), type: number }
       - { name: note, label: Margin note (for books you're reading), type: string }
-      - { name: topic, label: Topic, type: string }
-      - { name: format, label: Format, type: string, description: "e.g. paperback, ebook, audiobook" }
       - { name: cover, label: Cover image, type: image }
       - name: color
         label: Spine colour

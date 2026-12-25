@@ -35,7 +35,7 @@ permalink: /library/
 {% if b.data.cover %}<img class="photo" src="{{ b.data.cover }}" alt="Cover of {{ b.data.title }}" style="width: 150px; aspect-ratio: 2 / 3">{% else %}{% set sp = b | spine %}<div class="fakecover" style="background: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author }}</small></div>{% endif %}
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div class="chips"><span class="chip"><span class="pulse" aria-hidden="true"></span>reading</span>{% if b.data.topic %}<span class="chip">{{ b.data.topic }}</span>{% endif %}</div>
+<div class="chips"><span class="chip"><span class="pulse" aria-hidden="true"></span>reading</span></div>
 <h2 class="booktitle">{{ b.data.title }}</h2>
 {% if b.data.author %}<p style="margin: 0; font-size: 16px">{{ b.data.author }}</p>{% endif %}
 {% if b.data.progress %}
@@ -45,7 +45,7 @@ permalink: /library/
 </div>
 {% endif %}
 {% if b.data.note %}<p class="latest"><span class="dim">margin note</span><br>{{ b.data.note }}</p>{% endif %}
-{% if b.data.started or b.data.format %}<p class="dim" style="margin: 0; font-size: 12px">{% if b.data.started %}started {{ b.data.started | ymd }}{% endif %}{% if b.data.started and b.data.format %} · {% endif %}{{ b.data.format }}</p>{% endif %}
+{% if b.data.started %}<p class="dim" style="margin: 0; font-size: 12px">started {{ b.data.started | ymd }}</p>{% endif %}
 {% if b.content | trim %}<div><a class="btn" href="{{ b.url }}">Notes so far →</a></div>{% endif %}
 </div>
 </div>
@@ -79,7 +79,7 @@ permalink: /library/
 <div class="shelf">
 {% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", topic: b.data.topic or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
 <button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ info | dump }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
@@ -95,7 +95,7 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", topic: b.data.topic or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
 <tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open properties for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
@@ -119,7 +119,6 @@ permalink: /library/
 <dt>Status:</dt><dd data-p="status"></dd>
 <dt>Started:</dt><dd data-p="started"></dd>
 <dt>Finished:</dt><dd data-p="finished"></dd>
-<dt>Topic:</dt><dd data-p="topic"></dd>
 </dl>
 </div>
 <div data-ppane="review" hidden>
