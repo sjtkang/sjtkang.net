@@ -2,5 +2,11 @@
   "name": "Seojin Tommy Kang",
   "domain": "sjtkang.net",
   "email": "sjtkang@gmail.com",
-  "description": "Seojin Tommy Kang: robotics and electronics builds, and philosophy writing."
+  "description": "Seojin Tommy Kang: robotics and electronics builds, and philosophy writing.",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/tmykang/"
+    }
+  ]
 }
