@@ -144,3 +144,10 @@ content:
       - { name: domain, label: Domain, type: string }
       - { name: email, label: Contact email, type: string }
       - { name: description, label: Search-engine description, type: text }
+      - name: links
+        label: Links in contact.exe (GitHub, LinkedIn…)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: url, label: Link, type: string }
