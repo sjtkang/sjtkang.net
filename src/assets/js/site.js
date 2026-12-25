@@ -174,15 +174,14 @@
     window.addEventListener("hashchange", function () { pick(location.hash.slice(1) || "all", true); });
   }
 
-  // library/: shelf / details views, year folders (linkable as #2026), and Properties next to the book
+  // library/: shelf / details views, year folders (linkable as #2026), and one window per book
   var host = $(".shelfhost");
   if (host) {
-    var props = $("#props"), libBtns = $$("[data-lib-filter]"), viewBtns = $$("[data-view]");
-    var current = "all", lastOpener = null;
+    var bookWins = $$(".props", host), libBtns = $$("[data-lib-filter]"), viewBtns = $$("[data-view]");
+    var openers = new WeakMap();
     function libPick(f, keepHash) {
       var valid = libBtns.map(function (b) { return b.getAttribute("data-lib-filter"); });
       if (valid.indexOf(f) < 0) f = "all";
-      current = f;
       var spines = $$(".spine[data-cat]"), rows = $$("tr[data-cat]"), n = 0;
       spines.forEach(function (b) { var show = f === "all" || b.getAttribute("data-cat") === f; b.hidden = !show; if (show) n++; });
       rows.forEach(function (r) { r.hidden = !(f === "all" || r.getAttribute("data-cat") === f); });
@@ -192,7 +191,7 @@
       var countEl = $("#lib-count"); if (countEl) countEl.textContent = n;
       var empty = $("#lib-empty"); if (empty) empty.hidden = n !== 0 || !spines.length;
       if (!keepHash) history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f);
-      closeProps();
+      closeAll();
     }
     libBtns.forEach(function (b) { b.addEventListener("click", function () { libPick(b.getAttribute("data-lib-filter")); }); });
     if (location.hash.length > 1) libPick(location.hash.slice(1), true);
@@ -203,55 +202,59 @@
         var v = b.getAttribute("data-view");
         $$("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== v; });
         viewBtns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
-        closeProps();
+        closeAll();
       });
     });
 
-    function propTab(name) {
-      $$("[data-ptab]", props).forEach(function (t) { var on = t.getAttribute("data-ptab") === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
-      $$("[data-ppane]", props).forEach(function (p) { p.hidden = p.getAttribute("data-ppane") !== name; });
+    function front(win) { win.style.zIndex = String(++z); }
+    function spineOf(win) { return $$(".spine").filter(function (s) { return s.getAttribute("data-book") === win.getAttribute("data-win"); })[0]; }
+    function propTab(win, name) {
+      $$("[data-ptab]", win).forEach(function (t) { var on = t.getAttribute("data-ptab") === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
+      $$("[data-ppane]", win).forEach(function (p) { p.hidden = p.getAttribute("data-ppane") !== name; });
     }
-    function closeProps() {
-      if (!props || props.hidden) return;
-      props.hidden = true;
-      $$(".spine.sel").forEach(function (s) { s.classList.remove("sel"); });
-      if (lastOpener && document.contains(lastOpener) && !lastOpener.hidden) lastOpener.focus();
+    function closeWin(win, refocus) {
+      if (win.hidden) return;
+      win.hidden = true;
+      var s = spineOf(win), o = openers.get(win);
+      if (s) s.classList.remove("sel");
+      if (refocus && o) o.focus({ preventScroll: true });
     }
-    function openProps(el, tab) {
-      var info;
-      try { info = JSON.parse(el.getAttribute("data-book")); } catch (_) { return; }
-      $$("[data-p]", props).forEach(function (f) { f.textContent = info[f.getAttribute("data-p")] || ""; });
-      // the review is your own text from the admin, already turned into HTML at build time
-      var review = $('[data-p-html="review"]', props); if (review) { if (info.review) review.innerHTML = info.review; else review.textContent = "No review yet."; }
-      var quote = $('[data-p="quote"]', props); if (quote) { quote.hidden = !info.quote; quote.textContent = info.quote ? "“" + info.quote + "”" : ""; }
-      var sw = $("[data-p-color]", props), cv = $("[data-p-cover]", props);
-      if (cv) { cv.hidden = !info.cover; if (info.cover) { cv.src = info.cover; cv.alt = "Cover of " + info.title; } }
-      if (sw) { sw.hidden = !!info.cover; sw.style.background = info.color; }
-      $$(".spine.sel").forEach(function (s) { s.classList.remove("sel"); });
-      if (el.classList.contains("spine")) el.classList.add("sel");
-      propTab(tab || "general");
-      props.hidden = false;
-      // place it beside the book: to the right if it fits, otherwise to the left
-      var r = el.getBoundingClientRect(), h = host.getBoundingClientRect(), W = props.offsetWidth;
-      var x = r.right - h.left + 14;
-      if (x + W > host.clientWidth - 8) x = r.left - h.left - W - 14;
-      x = Math.max(8, Math.min(x, host.clientWidth - W - 8));
-      var y = Math.max(8, r.top - h.top - 12);
-      props.style.left = x + "px";
-      props.style.top = y + "px";
-      lastOpener = el;
-      var first = $("[data-ptab].on", props); if (first) first.focus({ preventScroll: true });
+    function closeAll() { bookWins.forEach(function (w) { closeWin(w); }); }
+    function openWin(win, el, tab) {
+      var fresh = win.hidden;
+      openers.set(win, el);
+      win.hidden = false;
+      front(win);
+      if (fresh || tab) propTab(win, tab || "general");
+      if (fresh) {
+        // start beside its own book: to the right if it fits, otherwise to the left
+        pos.delete(win);
+        win.style.translate = "";
+        var s = spineOf(win); if (s) s.classList.add("sel");
+        var r = el.getBoundingClientRect(), h = host.getBoundingClientRect(), W = win.offsetWidth;
+        var x = r.right - h.left + 14;
+        if (x + W > host.clientWidth - 8) x = r.left - h.left - W - 14;
+        x = Math.max(8, Math.min(x, host.clientWidth - W - 8));
+        win.style.left = x + "px";
+        win.style.top = Math.max(8, r.top - h.top - 12) + "px";
+      }
+      var first = $("[data-ptab].on", win); if (first) first.focus({ preventScroll: true });
     }
-    $$("[data-book]").forEach(function (el) {
-      el.addEventListener("click", function (e) { e.stopPropagation(); openProps(el, el.getAttribute("data-tab")); });
+    bookWins.forEach(function (win) {
+      win.addEventListener("pointerdown", function () { front(win); });
+      $$("[data-ptab]", win).forEach(function (t) { t.addEventListener("click", function () { propTab(win, t.getAttribute("data-ptab")); }); });
+      $$("[data-props-close]", win).forEach(function (b) { b.addEventListener("click", function () { closeWin(win, true); }); });
     });
-    if (props) {
-      $$("[data-ptab]", props).forEach(function (t) { t.addEventListener("click", function () { propTab(t.getAttribute("data-ptab")); }); });
-      $$("[data-props-close]", props).forEach(function (b) { b.addEventListener("click", closeProps); });
-      props.addEventListener("click", function (e) { e.stopPropagation(); });
-      document.addEventListener("click", function () { closeProps(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProps(); });
-    }
+    $$("[data-book]").forEach(function (el) {
+      var win = bookWins.filter(function (w) { return w.getAttribute("data-win") === el.getAttribute("data-book"); })[0];
+      if (win) el.addEventListener("click", function () { openWin(win, el, el.getAttribute("data-tab")); });
+    });
+    // Escape closes the window in front
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var top = bookWins.filter(function (w) { return !w.hidden; }).sort(function (a, b) { return b.style.zIndex - a.style.zIndex; })[0];
+      if (top) closeWin(top, true);
+    });
   }
 
   // writing/: the tab strip

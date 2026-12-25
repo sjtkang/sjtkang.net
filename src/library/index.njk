@@ -75,8 +75,7 @@ permalink: /library/
 <div class="shelf">
 {% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", cover: (b.data.cover | url) if b.data.cover else "", color: sp.bg } %}
-<button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ info | dump }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
+<button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ b.fileSlug }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
 </div>
@@ -91,8 +90,7 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", cover: (b.data.cover | url) if b.data.cover else "", color: sp.bg } %}
-<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
+<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ b.fileSlug }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
 </table>
@@ -100,27 +98,30 @@ permalink: /library/
 </div>
 <p class="empty" id="lib-empty" hidden style="padding: 0">Nothing in this folder yet.</p>
 
-<section class="win float props" id="props" role="dialog" aria-labelledby="props-title" hidden>
-<div class="tbar"><span id="props-title" data-p="title"></span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Close" data-props-close>×</button></span></div>
+{# one separate window per book, so each keeps its own cover, tab and position #}
+{% for g in groups %}{% for b in g.items %}
+{% set sp = b | spine %}
+{% set review = b.content | trim %}
+<section class="win float props" data-win="{{ b.fileSlug }}" role="dialog" aria-label="{{ b.data.title }}" hidden>
+<div class="tbar"><span>{{ b.data.title }}</span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Close" data-props-close>×</button></span></div>
 <div role="tablist" aria-label="Book details" style="display: flex; gap: 2px; padding: 6px 8px 0; align-items: flex-end">
 <button role="tab" class="ptab on" type="button" data-ptab="general" aria-selected="true">General</button>
 <button role="tab" class="ptab" type="button" data-ptab="review" aria-selected="false">Review</button>
 </div>
 <div class="sunk ppanel">
 <div data-ppane="general" style="display: flex; gap: 18px; align-items: flex-start">
-<div aria-hidden="true" data-p-color style="flex: none; width: 46px; height: 66px; box-shadow: inset -4px 0 rgba(0,0,0,.25), 3px 3px 0 #808080"></div>
-<img data-p-cover alt="" hidden style="flex: none; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 3px 3px 0 #808080">
+{% if b.data.cover %}<img src="{{ b.data.cover }}" alt="Cover of {{ b.data.title }}" decoding="sync" style="flex: none; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 3px 3px 0 #808080">{% else %}<div aria-hidden="true" style="flex: none; width: 46px; height: 66px; background: {{ sp.bg }}; box-shadow: inset -4px 0 rgba(0,0,0,.25), 3px 3px 0 #808080"></div>{% endif %}
 <dl class="pfacts">
-<dt>Title:</dt><dd class="serif" style="font-size: 18px" data-p="title"></dd>
-<dt>Author:</dt><dd data-p="author"></dd>
-<dt>Started:</dt><dd data-p="started"></dd>
-<dt>Finished:</dt><dd data-p="finished"></dd>
+<dt>Title:</dt><dd class="serif" style="font-size: 18px">{{ b.data.title }}</dd>
+<dt>Author:</dt><dd>{{ b.data.author or "—" }}</dd>
+<dt>Started:</dt><dd>{{ (b.data.started | ymd) or "—" }}</dd>
+<dt>Finished:</dt><dd>{{ (b.data.finished | ymd) or "—" }}</dd>
 </dl>
 </div>
 <div data-ppane="review" hidden>
 <div class="sunk" style="background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<div class="serif preview" data-p-html="review"></div>
-<p class="serif pquote" data-p="quote"></p>
+<div class="serif preview">{% if review %}{{ review | safe }}{% else %}No review yet.{% endif %}</div>
+{% if b.data.quote %}<p class="serif pquote">“{{ b.data.quote }}”</p>{% endif %}
 </div>
 </div>
 </div>
@@ -129,6 +130,7 @@ permalink: /library/
 <button class="btn thin" type="button" data-props-close style="min-width: 84px; justify-content: center">Cancel</button>
 </div>
 </section>
+{% endfor %}{% endfor %}
 </div>
 </div>
 <div class="status" aria-hidden="true">
