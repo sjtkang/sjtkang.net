@@ -206,7 +206,6 @@
       });
     });
 
-    function front(win) { win.style.zIndex = String(++z); }
     function spineOf(win) { return $$(".spine").filter(function (s) { return s.getAttribute("data-book") === win.getAttribute("data-win"); })[0]; }
     function propTab(win, name) {
       $$("[data-ptab]", win).forEach(function (t) { var on = t.getAttribute("data-ptab") === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
@@ -221,10 +220,12 @@
     }
     function closeAll() { bookWins.forEach(function (w) { closeWin(w); }); }
     function openWin(win, el, tab) {
+      // one book open at a time
+      bookWins.forEach(function (w) { if (w !== win) closeWin(w); });
       var fresh = win.hidden;
       openers.set(win, el);
       win.hidden = false;
-      front(win);
+      win.style.zIndex = String(++z);
       if (fresh || tab) propTab(win, tab || "general");
       if (fresh) {
         // start beside its own book: to the right if it fits, otherwise to the left
@@ -241,7 +242,6 @@
       var first = $("[data-ptab].on", win); if (first) first.focus({ preventScroll: true });
     }
     bookWins.forEach(function (win) {
-      win.addEventListener("pointerdown", function () { front(win); });
       $$("[data-ptab]", win).forEach(function (t) { t.addEventListener("click", function () { propTab(win, t.getAttribute("data-ptab")); }); });
       $$("[data-props-close]", win).forEach(function (b) { b.addEventListener("click", function () { closeWin(win, true); }); });
     });
@@ -249,11 +249,10 @@
       var win = bookWins.filter(function (w) { return w.getAttribute("data-win") === el.getAttribute("data-book"); })[0];
       if (win) el.addEventListener("click", function () { openWin(win, el, el.getAttribute("data-tab")); });
     });
-    // Escape closes the window in front
+    // Escape, or a click anywhere outside, closes the open book
+    document.addEventListener("click", function (e) { if (!e.target.closest(".props, [data-book]")) closeAll(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      var top = bookWins.filter(function (w) { return !w.hidden; }).sort(function (a, b) { return b.style.zIndex - a.style.zIndex; })[0];
-      if (top) closeWin(top, true);
+      if (e.key === "Escape") bookWins.forEach(function (w) { closeWin(w, true); });
     });
   }
 
