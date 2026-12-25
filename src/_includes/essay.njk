@@ -43,7 +43,6 @@
 
 <nav aria-label="More writing" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 {% if pn.prev %}<a class="btn thin" href="{{ pn.prev.url }}">← {{ pn.prev.data.title }}</a>{% else %}<span></span>{% endif %}
-<a href="mailto:{{ site.email }}?subject={{ ('Re: ' + title) | urlencode }}" style="font-size: 13px; padding: 8px">disagree? write back</a>
 {% if pn.next %}<a class="btn thin" href="{{ pn.next.url }}">{{ pn.next.data.title }} →</a>{% else %}<span></span>{% endif %}
 </nav>
 </div>
