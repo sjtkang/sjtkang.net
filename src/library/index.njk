@@ -91,7 +91,7 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data | bookDate("finished")) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ b.fileSlug }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
+<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ b.fileSlug }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
 </table>
@@ -115,8 +115,8 @@ permalink: /library/
 <dl class="pfacts">
 <dt>Title:</dt><dd class="serif" style="font-size: 18px">{{ b.data.title }}</dd>
 <dt>Author:</dt><dd>{{ b.data.author or "—" }}</dd>
-<dt>Started:</dt><dd>{{ (b.data | bookDate("started")) or "—" }}</dd>
-<dt>Finished:</dt><dd>{{ (b.data | bookDate("finished")) or "—" }}</dd>
+<dt>Started:</dt><dd>{{ (b.data.started | ymd) or "—" }}</dd>
+<dt>Finished:</dt><dd>{{ (b.data.finished | ymd) or "—" }}</dd>
 </dl>
 </div>
 <div data-ppane="review" hidden>

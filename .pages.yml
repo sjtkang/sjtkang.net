@@ -131,13 +131,6 @@ content:
       - { name: author, label: Author, type: string }
       - { name: started, label: Started, type: date }
       - { name: finished, label: Finished, type: date, required: true, description: "Goes on the shelf for the year you finished it" }
-      - name: month_only
-        label: Only show the month for
-        type: select
-        description: "If you don't remember the exact day, pick any day in that month above and choose the date here. The site then shows it like 2024-01."
-        options:
-          multiple: true
-          values: [started, finished]
       - { name: cover, label: Cover image, type: image }
       - name: color
         label: Spine colour
