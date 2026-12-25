@@ -6,6 +6,6 @@ started: 2024-01-25
 finished: 2024-03-04
 progress: 100
 cover: /uploads/25899336.jpg
-color: navy
+color: purple
 draft: false
 ---
