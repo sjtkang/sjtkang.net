@@ -196,6 +196,9 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 /* ---- projects ---- */
 .wrap{max-width:1120px;margin:0 auto;padding:64px 24px 88px;display:flex;flex-direction:column;gap:40px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+/* one header for projects/, writing/ and library/ (intro always keeps room for two lines, so the windows start at the same height) */
+.headtext{flex:0 1 640px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.headtext .intro{margin:6px 0 0;font-size:15px;line-height:24px;min-height:48px}
 .stats{margin:0;display:grid;grid-template-columns:repeat(3,auto);gap:4px 24px;font-size:13px}
 .stats dd{margin:0;font-family:VT323,monospace;font-size:34px;line-height:1}
 .bench{background:#FFFFFF;margin-top:3px;padding:24px;display:flex;flex-wrap:wrap;gap:28px}
@@ -287,6 +290,8 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 .stars3{display:flex;justify-content:center;gap:18px;color:#D4007A;font-family:VT323,monospace;font-size:22px}
 
 @media (max-width: 720px){
+  .headtext{flex-basis:100%}
+  .headtext .intro{min-height:0}
   .hero h1{font-size:72px}
   .bigtitle{font-size:68px}
   .doc{padding:28px 18px 36px}

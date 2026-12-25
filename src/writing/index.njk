@@ -12,12 +12,14 @@ permalink: /writing/
 {% block title %}writing/ · {{ site.domain }}{% endblock %}
 {% block description %}Essays, notes and half-finished thoughts, mostly philosophy, by {{ site.name }}.{% endblock %}
 {% block main %}
-<div class="wrap" style="max-width: 960px; padding-top: 72px; gap: 44px">
+<div class="wrap">
 
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<div class="head">
+<div class="headtext">
 <p class="prompt">C:\HOME\WRITING&gt; type *.txt | more<span class="caret" aria-hidden="true">_</span></p>
 <h1 class="bigtitle crt">writing/</h1>
-<p class="serif" style="margin: 8px 0 0; font-size: 21px; line-height: 1.5">Essays, notes and half-finished thoughts, mostly philosophy, written for the fun of thinking them through. Not a newsletter. No schedule.</p>
+<p class="intro">Essays, notes and half-finished thoughts, mostly philosophy, written for the fun of thinking them through. Not a newsletter. No schedule.</p>
+</div>
 </div>
 
 {% if now.quote and now.quote.text %}
