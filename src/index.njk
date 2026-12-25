@@ -6,8 +6,7 @@ permalink: /
 {% set latestBuilds = collections.builds | take(3) %}
 {% set latestWriting = collections.writing | take(3) %}
 {% set bench = collections.builds | where("status", "in progress") | first %}
-{% set book = collections.books | where("status", "reading") | first %}
-{% set readingText = (book.data.title + (" by " + book.data.author if book.data.author else "")) if book else now.reading %}
+{% set readingText = (reading.title + (" by " + reading.author if reading.author else "")) if reading.title else now.reading %}
 {% block title %}{{ site.name }} · {{ site.domain }}{% endblock %}
 {% block main %}
 <section class="hero">
@@ -61,7 +60,7 @@ about_me.txt — Notepad</span>
 <dl>
 {% if now.based_in %}<dt class="dim">based in</dt><dd>{{ now.based_in }}</dd>{% endif %}
 <dt class="dim">building</dt><dd style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true"></span>{% if bench %}<a href="{{ bench.url }}">{{ bench.data.title }}</a>{% else %}{{ now.building }}{% endif %}</dd>
-{% if readingText %}<dt class="dim">reading</dt><dd>{% if book %}<a href="/library/">{{ readingText }}</a>{% else %}{{ readingText }}{% endif %}</dd>{% endif %}
+{% if readingText %}<dt class="dim">reading</dt><dd>{% if reading.title %}<a href="/library/">{{ readingText }}</a>{% else %}{{ readingText }}{% endif %}</dd>{% endif %}
 {% if now.toolbox and now.toolbox.length %}<dt class="dim">toolbox</dt><dd style="display: flex; flex-wrap: wrap; gap: 6px">{% for t in now.toolbox %}<span class="chip">{{ t }}</span>{% endfor %}</dd>{% endif %}
 </dl>
 </div>

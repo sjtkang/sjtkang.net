@@ -15,7 +15,7 @@
 {% if cover %}<div class="sunk" style="flex: none; padding: 3px; background: #C0C0C0"><img class="photo" src="{{ cover }}" alt="Cover of {{ title }}" style="width: 120px; aspect-ratio: 2 / 3"></div>
 {% else %}<div class="fakecover small" aria-hidden="true" style="background: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ title }}</span></div>{% endif %}
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div class="chips" style="gap: 6px">{% if status == "reading" %}<span class="chip"><span class="pulse" aria-hidden="true"></span>reading</span>{% else %}<span class="chip">{{ status }}</span>{% endif %}</div>
+<div class="chips" style="gap: 6px"><span class="chip">✓ read</span></div>
 <h1>{{ title }}</h1>
 {% if author %}<p class="sub" style="font-style: normal">{{ author }}</p>{% endif %}
 </div>
@@ -30,7 +30,7 @@
 {{ content | numberSections("roman") | safe }}
 </article>
 {% else %}
-<p class="dim" style="margin: 0">No review yet{% if status == "reading" %}; it comes when I finish the book{% endif %}.</p>
+<p class="dim" style="margin: 0">No review yet.</p>
 {% endif %}
 
 <p class="eof" aria-hidden="true">— EOF —</p>

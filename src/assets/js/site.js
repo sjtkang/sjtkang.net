@@ -174,13 +174,14 @@
     window.addEventListener("hashchange", function () { pick(location.hash.slice(1) || "all", true); });
   }
 
-  // library/: shelf / details views, folders (linkable as #read, #to-read), and Properties next to the book
+  // library/: shelf / details views, year folders (linkable as #2026), and Properties next to the book
   var host = $(".shelfhost");
   if (host) {
     var props = $("#props"), libBtns = $$("[data-lib-filter]"), viewBtns = $$("[data-view]");
     var current = "all", lastOpener = null;
     function libPick(f, keepHash) {
-      if (["all", "read", "to-read"].indexOf(f) < 0) f = "all";
+      var valid = libBtns.map(function (b) { return b.getAttribute("data-lib-filter"); });
+      if (valid.indexOf(f) < 0) f = "all";
       current = f;
       var spines = $$(".spine[data-cat]"), rows = $$("tr[data-cat]"), n = 0;
       spines.forEach(function (b) { var show = f === "all" || b.getAttribute("data-cat") === f; b.hidden = !show; if (show) n++; });
@@ -220,8 +221,7 @@
       var info;
       try { info = JSON.parse(el.getAttribute("data-book")); } catch (_) { return; }
       $$("[data-p]", props).forEach(function (f) { f.textContent = info[f.getAttribute("data-p")] || ""; });
-      var status = $('[data-p="status"]', props); if (status) status.textContent = info.status === "to read" ? "to read" : info.status;
-      var review = $('[data-p="review"]', props); if (review && !info.review) review.textContent = info.status === "to read" ? "Not read yet." : "No review yet.";
+      var review = $('[data-p="review"]', props); if (review && !info.review) review.textContent = "No review yet.";
       var quote = $('[data-p="quote"]', props); if (quote) { quote.hidden = !info.quote; quote.textContent = info.quote ? "“" + info.quote + "”" : ""; }
       var link = $("[data-p-link]", props); if (link) { link.hidden = !info.url; if (info.url) link.href = info.url; }
       var sw = $("[data-p-color]", props); if (sw) sw.style.background = info.color;

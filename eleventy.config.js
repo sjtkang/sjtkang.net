@@ -118,13 +118,11 @@ export default function (eleventyConfig) {
   // Shelves: books read, grouped by the year finished (newest first), then the to-read pile.
   eleventyConfig.addFilter("shelves", (books) => {
     const groups = [];
-    const read = (books || []).filter((b) => b.data.status === "read");
+    const read = (books || []).filter((b) => (b.data.status || "read") === "read");
     const years = {};
     read.forEach((b) => { const y = b.data.finished ? new Date(b.data.finished).getUTCFullYear() : "undated"; (years[y] = years[y] || []).push(b); });
     Object.keys(years).sort((a, b) => (b === "undated") - (a === "undated") || b - a)
-      .forEach((y) => groups.push({ label: y === "undated" ? "read" : "read in " + y, key: "read", items: years[y] }));
-    const queue = (books || []).filter((b) => b.data.status === "to read");
-    if (queue.length) groups.push({ label: "up next", key: "to-read", items: queue });
+      .forEach((y) => groups.push({ label: y === "undated" ? "undated" : "read in " + y, key: String(y), year: String(y), items: years[y] }));
     return groups;
   });
 

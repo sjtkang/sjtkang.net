@@ -2,7 +2,6 @@
 title: Example book (copy me)
 author: Author Name
 draft: true
-status: read
 started: 2026-11-02
 finished: 2026-11-20
 color: teal

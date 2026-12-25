@@ -4,12 +4,10 @@ permalink: /library/
 ---
 {% extends "base.njk" %}
 {% set books = collections.books %}
-{% set reading = books | where("status", "reading") %}
 {% set readCount = books | where("status", "read") | length %}
-{% set queueCount = books | where("status", "to read") | length %}
 {% set groups = books | shelves %}
 {% block title %}library/ · {{ site.domain }}{% endblock %}
-{% block description %}What {{ site.name }} is reading, has read, and means to read, with short reviews.{% endblock %}
+{% block description %}What {{ site.name }} is reading and has read, with short reviews.{% endblock %}
 {% block main %}
 <div class="wrap">
 
@@ -17,40 +15,39 @@ permalink: /library/
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
 <p class="prompt">C:\HOME\LIBRARY&gt; dir /s *.book<span class="caret" aria-hidden="true">_</span></p>
 <h1 class="bigtitle crt">library/</h1>
-<p style="margin: 6px 0 0">Everything I've read, I'm reading, or mean to read, with a few honest words on each. Mostly philosophy, some engineering, the occasional novel.</p>
+<p style="margin: 6px 0 0">Everything I've read and what I'm reading now, with a few honest words on each. Mostly philosophy, some engineering, the occasional novel.</p>
 </div>
 <dl class="stats">
-<dt class="dim">read this year</dt><dt class="dim">reading</dt><dt class="dim">in the queue</dt>
+<dt class="dim">read this year</dt><dt class="dim">read in total</dt><dt class="dim">reading now</dt>
 <dd>{{ books | readInYear(build.date.getUTCFullYear()) }}</dd>
-<dd style="color: #D4007A">{{ reading | length }}</dd>
-<dd>{{ queueCount }}</dd>
+<dd>{{ readCount }}</dd>
+<dd style="color: #D4007A">{{ 1 if reading.title else 0 }}</dd>
 </dl>
 </div>
 
-{% for b in reading %}
+{% if reading.title %}
+{% set sp = { data: { title: reading.title, color: reading.color } } | spine %}
 <section class="win float pop" aria-label="Currently reading" style="padding: 3px">
 <div class="tbar"><span style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true" style="background: #FFFFFF"></span>currently_reading.exe</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
 <div class="sunk nowreading">
 <div class="sunk" style="flex: none; padding: 3px; background: #C0C0C0">
-{% if b.data.cover %}<img class="photo" src="{{ b.data.cover }}" alt="Cover of {{ b.data.title }}" style="width: 150px; aspect-ratio: 2 / 3">{% else %}{% set sp = b | spine %}<div class="fakecover" style="background: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author }}</small></div>{% endif %}
+{% if reading.cover %}<img class="photo" src="{{ reading.cover }}" alt="Cover of {{ reading.title }}" style="width: 150px; aspect-ratio: 2 / 3">{% else %}<div class="fakecover" style="background: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ reading.title }}</span><small>{{ reading.author }}</small></div>{% endif %}
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div class="chips"><span class="chip"><span class="pulse" aria-hidden="true"></span>reading</span></div>
-<h2 class="booktitle">{{ b.data.title }}</h2>
-{% if b.data.author %}<p style="margin: 0; font-size: 16px">{{ b.data.author }}</p>{% endif %}
-{% if b.data.progress %}
+<h2 class="booktitle">{{ reading.title }}</h2>
+{% if reading.author %}<p style="margin: 0; font-size: 16px">{{ reading.author }}</p>{% endif %}
+{% if reading.progress %}
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 460px">
-<div class="prog live sunk"><span style="width: {{ b.data.progress }}%"></span></div>
-<div style="display: flex; justify-content: flex-end; font-size: 12px"><span>{{ b.data.progress }}% read</span></div>
+<div class="prog live sunk"><span style="width: {{ reading.progress }}%"></span></div>
+<div style="display: flex; justify-content: flex-end; font-size: 12px"><span>{{ reading.progress }}% read</span></div>
 </div>
 {% endif %}
-{% if b.data.note %}<p class="latest"><span class="dim">margin note</span><br>{{ b.data.note }}</p>{% endif %}
-{% if b.data.started %}<p class="dim" style="margin: 0; font-size: 12px">started {{ b.data.started | ymd }}</p>{% endif %}
-{% if b.content | trim %}<div><a class="btn" href="{{ b.url }}">Notes so far →</a></div>{% endif %}
+{% if reading.started %}<p class="dim" style="margin: 0; font-size: 12px">started {{ reading.started | ymd }}</p>{% endif %}
 </div>
 </div>
 </section>
-{% endfor %}
+{% endif %}
 
 <section class="win float pop2" aria-label="Bookshelf" style="padding: 3px">
 <div class="tbar"><span>Exploring — C:\HOME\LIBRARY\<span data-lib-path></span></span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
@@ -66,10 +63,9 @@ permalink: /library/
 <div style="display: flex; flex-wrap: wrap; gap: 3px">
 <nav aria-label="Filter books" class="sunk folders">
 <span class="dim cap" style="padding: 0 8px 6px">Folders</span>
-<button class="fold on" type="button" data-lib-filter="all" aria-pressed="true"><span>▾ all books</span><span style="font-size: 12px; opacity: .8">{{ readCount + queueCount }}</span></button>
-<button class="fold" type="button" data-lib-filter="read" aria-pressed="false"><span>▸ read</span><span style="font-size: 12px; opacity: .8">{{ readCount }}</span></button>
-<button class="fold" type="button" data-lib-filter="to-read" aria-pressed="false"><span>▸ to read</span><span style="font-size: 12px; opacity: .8">{{ queueCount }}</span></button>
-</nav>
+<button class="fold on" type="button" data-lib-filter="all" aria-pressed="true"><span>▾ all books</span><span style="font-size: 12px; opacity: .8">{{ readCount }}</span></button>
+{% for g in groups %}<button class="fold" type="button" data-lib-filter="{{ g.key }}" aria-pressed="false"><span>▸ {{ g.year }}</span><span style="font-size: 12px; opacity: .8">{{ g.items | length }}</span></button>
+{% endfor %}</nav>
 
 <div class="sunk shelfhost">
 <div data-pane="shelf" style="display: flex; flex-direction: column; gap: 30px">
@@ -79,7 +75,7 @@ permalink: /library/
 <div class="shelf">
 {% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
 <button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ info | dump }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
@@ -95,8 +91,8 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", status: b.data.status, started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
-<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open properties for {{ b.data.title }}">open</button></td></tr>
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+<tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
 </table>
@@ -105,7 +101,7 @@ permalink: /library/
 <p class="empty" id="lib-empty" hidden style="padding: 0">Nothing in this folder yet.</p>
 
 <section class="win float props" id="props" role="dialog" aria-labelledby="props-title" hidden>
-<div class="tbar"><span id="props-title"><span data-p="title"></span> Properties</span><span style="display: flex; gap: 2px"><span class="win tbtn" aria-hidden="true">?</span><button class="win tbtn" type="button" aria-label="Close properties" data-props-close style="margin-left: 2px">×</button></span></div>
+<div class="tbar"><span id="props-title" data-p="title"></span><span style="display: flex; gap: 2px"><span class="win tbtn" aria-hidden="true">?</span><button class="win tbtn" type="button" aria-label="Close properties" data-props-close style="margin-left: 2px">×</button></span></div>
 <div role="tablist" aria-label="Book details" style="display: flex; gap: 2px; padding: 6px 8px 0; align-items: flex-end">
 <button role="tab" class="ptab on" type="button" data-ptab="general" aria-selected="true">General</button>
 <button role="tab" class="ptab" type="button" data-ptab="review" aria-selected="false">Review</button>
@@ -116,7 +112,6 @@ permalink: /library/
 <dl class="pfacts">
 <dt>Title:</dt><dd class="serif" style="font-size: 18px" data-p="title"></dd>
 <dt>Author:</dt><dd data-p="author"></dd>
-<dt>Status:</dt><dd data-p="status"></dd>
 <dt>Started:</dt><dd data-p="started"></dd>
 <dt>Finished:</dt><dd data-p="finished"></dd>
 </dl>
@@ -137,7 +132,7 @@ permalink: /library/
 </div>
 </div>
 <div class="status" aria-hidden="true">
-<span class="sunk"><span id="lib-count">{{ readCount + queueCount }}</span> book(s) · click a book for its properties</span>
+<span class="sunk"><span id="lib-count">{{ readCount }}</span> book(s) · click a book for details</span>
 <span class="sunk">newest first ▾</span>
 </div>
 </section>
@@ -145,6 +140,6 @@ permalink: /library/
 {% endblock %}
 
 {% block tasks %}
-{% if reading | length %}<span class="btn task">currently_reading.exe</span>{% endif %}
+{% if reading.title %}<span class="btn task">currently_reading.exe</span>{% endif %}
 <span class="btn task on" style="min-width: 180px">C:\HOME\LIBRARY</span>
 {% endblock %}

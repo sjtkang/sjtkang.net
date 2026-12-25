@@ -114,28 +114,23 @@ content:
         description: "Use Heading 2 for sections (the problem, design, what broke, parts, lessons & next). They are numbered 01 / 02 / … and listed in contents.hlp. Tables work too."
 
   - name: library
-    label: Library
+    label: Library · books I've read
     type: collection
     path: src/content/library
     filename: "{primary}.md"
     format: yaml-frontmatter
     view:
       primary: title
-      fields: [title, author, status, finished, draft]
+      fields: [title, author, finished, draft]
+      sort: [finished, title]
+      default:
+        sort: finished
+        order: desc
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: author, label: Author, type: string }
-      - name: status
-        label: Status
-        type: select
-        default: to read
-        description: "reading = shows in currently_reading.exe (and the ticker) · read = goes on the shelf by the year you finished it · to read = the up-next pile"
-        options:
-          values: [reading, read, to read]
       - { name: started, label: Started, type: date }
-      - { name: finished, label: Finished, type: date }
-      - { name: progress, label: Progress (% read, for books you're reading), type: number }
-      - { name: note, label: Margin note (for books you're reading), type: string }
+      - { name: finished, label: Finished, type: date, required: true, description: "Goes on the shelf for the year you finished it" }
       - { name: cover, label: Cover image, type: image }
       - name: color
         label: Spine colour
@@ -150,6 +145,23 @@ content:
         type: rich-text
         description: "Optional. Anything here gets its own review page, and the first lines show in the book's Properties window."
 
+  - name: reading
+    label: Library · currently reading
+    type: file
+    path: src/_data/reading.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string, description: "Clear this when you're between books and currently_reading.exe disappears. When you finish, add the book under 'books I've read' and put your next one here." }
+      - { name: author, label: Author, type: string }
+      - { name: started, label: Started, type: date }
+      - { name: progress, label: Progress (% read), type: number }
+      - { name: cover, label: Cover image, type: image }
+      - name: color
+        label: Cover colour (if no image)
+        type: select
+        options:
+          values: [navy, magenta, teal, mustard, black, cream, purple]
+
   - name: now
     label: About me & now
     type: file
@@ -160,7 +172,6 @@ content:
       - { name: about, label: About me, type: text, description: Two or three sentences for about_me.txt }
       - { name: based_in, label: Based in, type: string }
       - { name: building, label: Building, type: string, description: Only used when no build is marked "in progress" }
-      - { name: reading, label: Currently reading, type: string, description: Only used when no book in Library is marked "reading" }
       - { name: thinking, label: Currently thinking about, type: string }
       - { name: toolbox, label: Toolbox, type: string, list: true }
       - name: quote
