@@ -72,7 +72,7 @@
 {% for l in site.links %}<li>{% if "linkedin" in (l.url | lower) %}<svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect width="12" height="12" fill="#0A66C2"/><path d="M2 2h2v2h-2zM2 5h2v5h-2zM5 5h4v1h1v4h-2v-3h-1v3h-2z" fill="#FFFFFF"/></svg>{% else %}<svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect width="12" height="12" fill="#111111"/><rect x="1" y="1" width="10" height="2" fill="#000080"/><rect x="1" y="4" width="10" height="7" fill="#FFFFFF"/></svg>{% endif %}<span class="sunk field">{{ l.label }}</span><a class="btn thin" href="{{ l.url }}" rel="me" aria-label="Open {{ l.label }}">Open</a></li>
 {% endfor %}</ul>
 <div class="contact-actions">
-<a class="btn main" href="mailto:{{ site.email }}">Write email</a>
+<a class="btn main" href="mailto:{{ site.email }}">Open email app</a>
 <button class="btn thin" type="button" data-contact-close>Close</button>
 </div>
 </dialog>
