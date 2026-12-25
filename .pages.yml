@@ -168,7 +168,7 @@ content:
     path: src/_data/now.json
     format: json
     fields:
-      - { name: greeting, label: Greeting, type: string, default: "Hi, I'm Tommy." }
+      - { name: greeting, label: Greeting, type: string, default: "I go by Tommy." }
       - { name: about, label: About me, type: text, description: Two or three sentences for about_me.txt }
       - { name: based_in, label: Based in, type: string }
       - { name: building, label: Building, type: string, description: Only used when no build is marked "in progress" }
