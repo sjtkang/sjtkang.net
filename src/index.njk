@@ -6,7 +6,7 @@ permalink: /
 {% set latestBuilds = collections.builds | take(3) %}
 {% set latestWriting = collections.writing | take(3) %}
 {% set bench = collections.builds | where("status", "in progress") | first %}
-{% set readingText = (reading.title + (" by " + reading.author if reading.author else "")) if reading.title else now.reading %}
+{% set readingText = (reading.title + (" - " + reading.author if reading.author else "")) if reading.title else now.reading %}
 {% block title %}{{ site.name }} · {{ site.domain }}{% endblock %}
 {% block main %}
 <section class="hero">
