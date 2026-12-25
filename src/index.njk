@@ -45,18 +45,18 @@ about_me.txt — Notepad</span>
 </div>
 <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span>F<u>o</u>rmat</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
 <div class="sunk body">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
 <div class="sunk" style="padding: 4px; background: #C0C0C0">
 <div class="hs" tabindex="0" role="img" aria-label="{{ site.name }}: a pixel-art portrait that turns into the real headshot on hover">
 <img class="ps1" src="/assets/img/portrait-pixel.png" alt="" width="240" height="288">
 <img class="real" src="/assets/img/portrait-photo.jpg" alt="" width="240" height="288">
 </div>
 </div>
-<figcaption style="font-size: 11px; color: #5A564C">pixel_mode.exe · hover for the photo</figcaption>
+<figcaption style="font-size: 11px; line-height: 16px; color: #5A564C">pixel_mode.exe · hover for the photo</figcaption>
 </figure>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-{% if now.greeting %}<p style="margin: 0; font-size: 20px; font-weight: 600">{{ now.greeting }}</p>{% endif %}
-<div style="display: flex; flex-direction: column; gap: 12px">{{ now.about | md | safe }}</div>
+<div class="abouttext">
+{% if now.greeting %}<p class="hello">{{ now.greeting }}</p>{% endif %}
+<div class="bio">{{ now.about | md | safe }}</div>
 <dl>
 {% if now.based_in %}<dt class="dim">based in</dt><dd>{{ now.based_in }}</dd>{% endif %}
 <dt class="dim">building</dt><dd style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true"></span>{% if bench %}<a href="{{ bench.url }}">{{ bench.data.title }}</a>{% else %}{{ now.building }}{% endif %}</dd>

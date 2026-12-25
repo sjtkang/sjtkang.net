@@ -161,10 +161,19 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 .hero .mail a{color:#D4007A;text-decoration:none}
 .about{position:relative;width:100%;padding:40px 24px 0}
 .about .holder{position:relative;max-width:780px;margin:0 auto}
-.about .body{background:#FFFFFF;padding:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
-.about dl{margin:0;display:grid;grid-template-columns:max-content 1fr;column-gap:20px;row-gap:4px;font-size:14px}
-.about dd{margin:0}
-.about .body p{margin:0}
+/* 8px rhythm: the text starts level with the photo's top edge and the facts end level with its bottom edge (296px frame) */
+.about .body{background:#FFFFFF;padding:32px 32px 24px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start}
+.abouttext{flex:1 1 340px;min-width:0;min-height:296px;display:flex;flex-direction:column}
+.about .hello{margin:-5px 0 17px;font-size:22px;line-height:24px;font-weight:600}
+.about .bio{margin-bottom:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:24px}
+.about .bio:first-child{margin-top:-6px}
+.about dl{margin:auto 0 -4px;display:grid;grid-template-columns:max-content 1fr;column-gap:24px;row-gap:4px;font-size:14px;line-height:24px}
+.about .bio+dl{border-top:1px solid #C9C5BA;padding-top:14px}
+.about dt,.about dd{margin:0;min-height:24px}
+.about dl a{padding:0}
+.about dl .chip{font-size:12px;line-height:18px}
+.about dd:has(.chip){align-items:center}
+.about .bio p{margin:0}
 .minimized{border:1px dashed #808080;background:#EFEDE6;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:#5A564C}
 .hs{position:relative;display:block;width:240px;height:288px;overflow:hidden;background:#9A918D;cursor:crosshair}
 .hs img{display:block;width:240px;height:288px;object-fit:cover}
@@ -283,7 +292,9 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
   .doc{padding:28px 18px 36px}
   .doc h1{font-size:56px}
   .essay h1{font-size:42px}
-  .about .body{padding:18px}
+  .about .body{padding:20px 20px 24px}
+  .abouttext{min-height:0}
+  .about dl{margin-top:0}
   .taskbar .task{min-width:0}
   .copy{padding:20px}
 }
