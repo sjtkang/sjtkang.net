@@ -75,7 +75,7 @@ permalink: /library/
 <div class="shelf">
 {% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", color: sp.bg } %}
 <button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ info | dump }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
@@ -91,7 +91,7 @@ permalink: /library/
 <tbody>
 {% for g in groups %}{% for b in g.items %}
 {% set sp = b | spine %}
-{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | excerpt, quote: b.data.quote or "", url: b.url if (b.content | trim) else "", color: sp.bg } %}
+{% set info = { title: b.data.title, author: b.data.author or "—", started: (b.data.started | ymd) or "—", finished: (b.data.finished | ymd) or "—", review: b.content | trim, quote: b.data.quote or "", color: sp.bg } %}
 <tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ info | dump }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
@@ -118,9 +118,8 @@ permalink: /library/
 </div>
 <div data-ppane="review" hidden>
 <div class="sunk" style="background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<p class="serif" style="margin: 0; font-size: 18px; line-height: 1.55" data-p="review"></p>
+<div class="serif preview" data-p-html="review"></div>
 <p class="serif pquote" data-p="quote"></p>
-<a data-p-link href="#" style="align-self: flex-start; font-size: 13px; padding: 4px 0">read the full review →</a>
 </div>
 </div>
 </div>

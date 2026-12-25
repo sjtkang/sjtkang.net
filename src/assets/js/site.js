@@ -221,9 +221,9 @@
       var info;
       try { info = JSON.parse(el.getAttribute("data-book")); } catch (_) { return; }
       $$("[data-p]", props).forEach(function (f) { f.textContent = info[f.getAttribute("data-p")] || ""; });
-      var review = $('[data-p="review"]', props); if (review && !info.review) review.textContent = "No review yet.";
+      // the review is your own text from the admin, already turned into HTML at build time
+      var review = $('[data-p-html="review"]', props); if (review) { if (info.review) review.innerHTML = info.review; else review.textContent = "No review yet."; }
       var quote = $('[data-p="quote"]', props); if (quote) { quote.hidden = !info.quote; quote.textContent = info.quote ? "“" + info.quote + "”" : ""; }
-      var link = $("[data-p-link]", props); if (link) { link.hidden = !info.url; if (info.url) link.href = info.url; }
       var sw = $("[data-p-color]", props); if (sw) sw.style.background = info.color;
       $$(".spine.sel").forEach(function (s) { s.classList.remove("sel"); });
       if (el.classList.contains("spine")) el.classList.add("sel");

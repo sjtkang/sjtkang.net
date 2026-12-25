@@ -1,10 +1,6 @@
 // Settings shared by every book in this folder.
-const SHOW_DRAFTS = process.env.SHOW_DRAFTS === "1";
+// Books don't get pages of their own: everything, review included, shows in the book's window on library/.
 export default {
-  layout: "review.njk",
-  section: "library",
   status: "read",
-  eleventyComputed: {
-    permalink: (data) => (data.draft && !SHOW_DRAFTS ? false : `/library/${data.page.fileSlug}/`),
-  },
+  permalink: false,
 };

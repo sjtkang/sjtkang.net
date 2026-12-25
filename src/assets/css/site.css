@@ -375,3 +375,8 @@ span.tbtn{cursor:pointer}
 @media (prefers-reduced-motion: reduce){.spine{transition:none}.spine:hover,.spine:focus-visible,.spine.sel{transform:none}}
 .contact .links a{display:inline-flex;align-items:center;gap:6px}
 .contact .links svg{flex:none}
+.preview{font-size:17px;line-height:1.55;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.preview>*{margin:0}
+.preview h2,.preview h3{font:400 22px/1.1 VT323,monospace}
+.preview ul,.preview ol{padding-left:22px}
+.preview img{max-width:100%;height:auto}
