@@ -145,8 +145,9 @@ about_me.txt — Notepad</span>
 {% endblock %}
 
 {% block afterMain %}
-<div class="tick-wrap" aria-label="Now: building {{ bench.data.title if bench else now.building }}, reading {{ readingText }}, thinking about {{ now.thinking }}">
-{% set tickText %}✦ NOW BUILDING: {{ bench.data.title if bench else now.building }} ✦ NOW READING: {{ readingText }} ✦ NOW THINKING ABOUT: {{ now.thinking }} ✦ LAST UPDATED: {{ build.date | ymd }} ✦ © {{ build.date | year }} {{ site.name | upper }} {% endset %}
+{% set buildingText = bench.data.title if bench else now.building %}
+<div class="tick-wrap" aria-label="Now{% if buildingText %}, building {{ buildingText }}{% endif %}{% if readingText %}, reading {{ readingText }}{% endif %}{% if now.thinking %}, thinking about {{ now.thinking }}{% endif %}">
+{% set tickText %}{% if buildingText %}✦ NOW BUILDING: {{ buildingText }} {% endif %}{% if readingText %}✦ NOW READING: {{ readingText }} {% endif %}{% if now.thinking %}✦ NOW THINKING ABOUT: {{ now.thinking }} {% endif %}✦ LAST UPDATED: {{ build.date | ymd }} ✦ © {{ build.date | year }} {{ site.name | upper }} {% endset %}
 <div class="ticker" aria-hidden="true">{{ tickText }}{{ tickText }}</div>
 </div>
 {% endblock %}
