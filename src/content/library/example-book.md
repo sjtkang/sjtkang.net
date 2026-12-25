@@ -4,7 +4,6 @@ author: Author Name
 draft: true
 started: 2026-11-02
 finished: 2026-11-20
-color: teal
 quote: A line you underlined and keep thinking about.
 ---
 

@@ -6,6 +6,7 @@ permalink: /library/
 {% set books = collections.books %}
 {% set readCount = books | where("status", "read") | length %}
 {% set groups = books | shelves %}
+{% set looks = books | spines %}
 {% block title %}library/ · {{ site.domain }}{% endblock %}
 {% block description %}What {{ site.name }} is reading and has read, with short reviews.{% endblock %}
 {% block main %}
@@ -26,7 +27,7 @@ permalink: /library/
 </div>
 
 {% if reading.title %}
-{% set sp = { data: { title: reading.title, color: reading.color } } | spine %}
+{% set sp = reading.title | coverColor %}
 <section class="win float pop" aria-label="Currently reading" style="padding: 3px">
 <div class="tbar"><span style="display: flex; align-items: center; gap: 8px"><span class="pulse" aria-hidden="true" style="background: #FFFFFF"></span>currently_reading.exe</span><span aria-hidden="true" style="display: flex; gap: 2px"><span class="win tbtn">_</span><span class="win tbtn">□</span><span class="win tbtn" style="margin-left: 2px">×</span></span></div>
 <div class="sunk nowreading">
@@ -75,7 +76,7 @@ permalink: /library/
 <div class="shelflbl"><span>{{ g.label }}</span><small>{{ g.items | length }} book(s)</small></div>
 <div class="shelf">
 {% for b in g.items %}
-{% set sp = b | spine %}
+{% set sp = looks[b.fileSlug] %}
 <button class="spine" type="button" data-cat="{{ g.key }}" data-book="{{ b.fileSlug }}" aria-label="{{ b.data.title }}{% if b.data.author %} by {{ b.data.author }}{% endif %}" title="{{ b.data.title }}{% if b.data.author %} — {{ b.data.author }}{% endif %}" style="height: {{ sp.h }}px; width: {{ sp.w }}px; background-color: {{ sp.bg }}; color: {{ sp.ink }}"><span>{{ b.data.title }}</span><small>{{ b.data.author | initials }}</small></button>
 {% endfor %}
 </div>
@@ -90,7 +91,7 @@ permalink: /library/
 <thead><tr><th scope="col" style="width: 44%">Title</th><th scope="col" style="width: 28%">Author</th><th scope="col" style="width: 18%">Finished</th><th scope="col" style="width: 10%"><span class="sr-only">Open</span></th></tr></thead>
 <tbody>
 {% for g in groups %}{% for b in g.items %}
-{% set sp = b | spine %}
+{% set sp = looks[b.fileSlug] %}
 <tr data-cat="{{ g.key }}"><td><span class="serif" style="font-size: 17px">{{ b.data.title }}</span></td><td>{{ b.data.author }}</td><td>{{ (b.data.finished | ymd) or "—" }}</td><td><button class="btn view" type="button" data-book="{{ b.fileSlug }}" data-tab="review" aria-label="Open details for {{ b.data.title }}">open</button></td></tr>
 {% endfor %}{% endfor %}
 </tbody>
@@ -101,7 +102,7 @@ permalink: /library/
 
 {# one separate window per book, so each keeps its own cover, tab and position #}
 {% for g in groups %}{% for b in g.items %}
-{% set sp = b | spine %}
+{% set sp = looks[b.fileSlug] %}
 {% set review = b.content | trim %}
 <section class="win float props" data-win="{{ b.fileSlug }}" role="dialog" aria-label="{{ b.data.title }}" hidden>
 <div class="tbar"><span>{{ b.data.title }}</span><span style="display: flex; gap: 2px"><button class="win tbtn" type="button" aria-label="Close" data-props-close>×</button></span></div>

@@ -95,19 +95,38 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pad2", (n) => pad(n));
 
   // library/ helpers
-  const SPINES = {
-    navy: ["#000080", "#FFFFFF"], magenta: ["#D4007A", "#FFFFFF"], teal: ["#008080", "#FFFFFF"],
-    mustard: ["#C9A227", "#111111"], black: ["#111111", "#FFFFFF"], cream: ["#EFEDE6", "#111111"], purple: ["#5A4A8A", "#FFFFFF"],
-  };
-  const SPINE_ORDER = ["navy", "magenta", "teal", "mustard", "black", "cream", "purple"];
+  // Spine colours, sorted by tone so neighbours can always contrast: [name's colour, text colour, tone]
+  const SPINES = [
+    ["#000080", "#FFFFFF", "dark"], ["#111111", "#FFFFFF", "dark"], ["#5A4A8A", "#FFFFFF", "dark"],
+    ["#D4007A", "#FFFFFF", "bright"], ["#008080", "#FFFFFF", "bright"],
+    ["#C9A227", "#111111", "light"], ["#E6DCC0", "#111111", "light"],
+  ];
   const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-  // Each book gets a steady colour, height and thickness from its title (or the colour picked in the admin).
-  eleventyConfig.addFilter("spine", (book) => {
-    const h = hash(book.data.title || book.url);
-    const name = SPINES[book.data.color] ? book.data.color : SPINE_ORDER[h % SPINE_ORDER.length];
-    const [bg, ink] = SPINES[name];
-    return { bg, ink, h: 150 + (h % 47), w: 32 + ((h >> 5) % 17) };
+  // Dress the whole shelf. Walks from the oldest book to the newest, so adding a new book never changes the others:
+  //  1. a book never shares a tone with its neighbour (no dark next to dark, no light next to light)
+  //  2. or a colour with any of the last three books
+  //  3. of what's left, the least-used colour wins; the title breaks ties
+  //  4. heights step up and down by at least 12px, so the tops never line up flat
+  eleventyConfig.addFilter("spines", (books) => {
+    const out = {}, used = SPINES.map(() => 0), recent = [];
+    let lastH = 0;
+    [...(books || [])].reverse().forEach((b) => {
+      const n = hash(b.data.title || b.url);
+      const prev = recent[0];
+      const pick = SPINES.map((_, i) => i)
+        .filter((i) => !recent.includes(i) && (prev === undefined || SPINES[i][2] !== SPINES[prev][2]))
+        .sort((x, y) => used[x] - used[y] || ((n >>> x) % 7) - ((n >>> y) % 7) || x - y)[0];
+      used[pick]++;
+      recent.unshift(pick); recent.length = Math.min(recent.length, 3);
+      let h = 170 + (n % 47);
+      if (Math.abs(h - lastH) < 12) h = h > 192 ? h - 22 : h + 22;
+      lastH = h;
+      out[b.fileSlug] = { bg: SPINES[pick][0], ink: SPINES[pick][1], h, w: 34 + ((n >>> 5) % 13) };
+    });
+    return out;
   });
+  // A plain cover for the current book when it has no image
+  eleventyConfig.addFilter("coverColor", (title) => { const [bg, ink] = SPINES[hash(title) % SPINES.length]; return { bg, ink }; });
   eleventyConfig.addFilter("initials", (a) => String(a || "").split(/\s+/).filter(Boolean).map((w) => w[0]).join(".") + (a ? "." : ""));
   eleventyConfig.addFilter("excerpt", (html, n = 55) => {
     const words = String(html || "").replace(/<sup[\s\S]*?<\/sup>/g, "").replace(/<section class="fn-block"[\s\S]*$/, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean);

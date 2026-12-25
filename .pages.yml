@@ -132,12 +132,6 @@ content:
       - { name: started, label: Started, type: date }
       - { name: finished, label: Finished, type: date, required: true, description: "Goes on the shelf for the year you finished it" }
       - { name: cover, label: Cover image, type: image }
-      - name: color
-        label: Spine colour
-        type: select
-        description: Leave empty and one is picked from the title.
-        options:
-          values: [navy, magenta, teal, mustard, black, cream, purple]
       - { name: quote, label: A line you underlined, type: string }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
       - name: body
@@ -156,11 +150,6 @@ content:
       - { name: started, label: Started, type: date }
       - { name: progress, label: Progress (% read), type: number }
       - { name: cover, label: Cover image, type: image }
-      - name: color
-        label: Cover colour (if no image)
-        type: select
-        options:
-          values: [navy, magenta, teal, mustard, black, cream, purple]
 
   - name: now
     label: About me & now
