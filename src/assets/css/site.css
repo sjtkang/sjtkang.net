@@ -52,14 +52,16 @@ a:hover{color:#D4007A}
 .status>span:first-child{flex-grow:1}
 
 /* system bar */
-.sysbar{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:0 6px;background:#C0C0C0;border-bottom:2px solid #111111;font:20px/1 VT323,monospace;color:#111111}
+/* top bar: every link is its own button. The page you're on is pressed in and navy; hovering only lightens, so it never looks like a second current page */
+.sysbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 8px;background:#C0C0C0;border-bottom:2px solid #111111;font:20px/1 VT323,monospace;color:#111111}
+.sysbar .left{display:flex;align-items:center}
+.sysbar nav{display:flex;gap:6px;margin-left:12px;padding-left:14px;border-left:1px solid #808080;box-shadow:inset 1px 0 #FFFFFF}
 .sysbar a{color:#111111;text-decoration:none}
-.sysbar .box{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px solid #111111;background:#C0C0C0;box-shadow:inset 1px 1px #FFFFFF,inset -1px -1px #808080;white-space:nowrap}
-.sysbar a.box:hover{background:#000080;color:#FFFFFF}
-.sysbar nav{display:flex;flex-wrap:wrap}
-.sysbar nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px}
-.sysbar nav a:hover,.sysbar nav a[aria-current="page"]{background:#000080;color:#FFFFFF}
-.sysbar .left{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sysbar .box,.sysbar nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:28px;padding:0 10px;border:1px solid #111111;background:#C0C0C0;box-shadow:inset 1px 1px #FFFFFF,inset -1px -1px #808080;white-space:nowrap}
+.sysbar nav a{padding:0 12px;gap:0}
+.sysbar a:hover{background:#DEDEDE}
+.sysbar a:active{box-shadow:inset 1px 1px #808080,inset -1px -1px #FFFFFF;background:#B4B4B4}
+.sysbar nav a[aria-current="page"]{background:#000080;color:#FFFFFF;box-shadow:inset 1px 1px #00004A,inset -1px -1px #4A4AB0}
 
 /* taskbar */
 .taskbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 3px}
@@ -290,6 +292,10 @@ button.icon{border:0;background:transparent;font:inherit;cursor:pointer}
 .stars3{display:flex;justify-content:center;gap:18px;color:#D4007A;font-family:VT323,monospace;font-size:22px}
 
 @media (max-width: 720px){
+  .sysbar{flex-wrap:wrap;gap:8px;padding:8px}
+  .sysbar .left{display:contents}
+  .sysbar nav{order:3;flex:1 0 100%;gap:4px;margin:0;padding:0;border:0;box-shadow:none}
+  .sysbar nav a{flex:1 1 auto;height:36px;padding:0 4px;font-size:18px}
   .headtext{flex-basis:100%}
   .headtext .intro{min-height:0}
   .hero h1{font-size:72px}
