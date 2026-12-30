@@ -6,6 +6,6 @@ finished: 2026-12-30
 cover: /uploads/10287219.jpg
 quote: >-
   God doesn't like doing everything himself, he doesn't want to deprive us of
-  our free will and our share of glory."
+  our free will and our share of glory.
 draft: false
 ---
